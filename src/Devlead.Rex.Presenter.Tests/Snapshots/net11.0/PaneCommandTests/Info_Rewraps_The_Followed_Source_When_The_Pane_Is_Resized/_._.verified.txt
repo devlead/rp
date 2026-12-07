@@ -1,0 +1,20 @@
+﻿{
+  Output:
+Waiting for the host…
+{Clear}
+Select an item in the menu.
+{Clear}
+… 3 lines above
+Console.WriteLine("Hello Cake");{Clear}
+… 1 line above
+// The view starts here, at the focus,
+   and this comment is long enough to
+   wrap at forty columns.
+var answer = 42;
+// End.{Clear}
+… 1 line above
+// The view starts here, at the focus, and this comment is long enough to wrap
+   at forty columns.
+var answer = 42;
+// End.
+}

@@ -69,6 +69,86 @@ public class PaneCommandTests
     }
 
     [Test]
+    public async Task Info_Rewraps_The_Followed_Source_When_The_Pane_Is_Resized()
+    {
+        // Given
+        using var tester = new CommandAppTester();
+        var fakes = tester.Fakes;
+        var source = Path.Combine(fakes.Directory.Path, "long.cs");
+        await File.WriteAllLinesAsync(source,
+        [
+            "// Above the focus, so not shown.",
+            "// The view starts here, at the focus, and this comment is long enough to wrap at forty columns.",
+            "var answer = 42;",
+            "// End.",
+        ]);
+        fakes.Console.Profile.Width = 40;
+
+        // When
+        var result = await RunPaneAsync(
+            tester,
+            PaneRole.Info,
+            async () =>
+            {
+                // Zoomed: the pane redraws at its new width, still on the followed line.
+                await WaitForOutputAsync(fakes, "// End.");
+                fakes.Console.Profile.Width = 80;
+                fakes.Resizes.Resize();
+            },
+            new InfoMessage.Running([0]),
+            new InfoMessage.Follow([0], source, "The view starts here"));
+
+        // Then
+        await Verify(result);
+    }
+
+    [Test]
+    public async Task Status_Fits_The_Command_Line_Again_When_The_Pane_Is_Resized()
+    {
+        // Given
+        using var tester = new CommandAppTester();
+        var fakes = tester.Fakes;
+        fakes.Console.Profile.Width = 20;
+
+        // When
+        var result = await RunPaneAsync(
+            tester,
+            PaneRole.Status,
+            async () =>
+            {
+                await WaitForOutputAsync(fakes, "echo nes…");
+                fakes.Console.Profile.Width = 80;
+                fakes.Resizes.Resize();
+            },
+            new InfoMessage.Running([2, 0]));
+
+        // Then
+        await Verify(result);
+    }
+
+    [Test]
+    public async Task Details_Draws_Again_When_The_Pane_Is_Resized()
+    {
+        // Given
+        using var tester = new CommandAppTester();
+        var fakes = tester.Fakes;
+
+        // When
+        var result = await RunPaneAsync(
+            tester,
+            PaneRole.Details,
+            async () =>
+            {
+                await WaitForOutputAsync(fakes, "1500 ms");
+                fakes.Resizes.Resize();
+            },
+            new InfoMessage.Done([0], 0, 1500));
+
+        // Then
+        await Verify(result);
+    }
+
+    [Test]
     public async Task Menu_Selects_Navigates_And_Quits()
     {
         // Given
@@ -125,7 +205,15 @@ public class PaneCommandTests
     }
 
     /// <summary>Runs a pane, plays its host sending <paramref name="messages"/>, then leaves, which ends the pane.</summary>
-    private static async Task<CommandAppResult> RunPaneAsync(CommandAppTester tester, PaneRole role, params InfoMessage[] messages)
+    private static Task<CommandAppResult> RunPaneAsync(CommandAppTester tester, PaneRole role, params InfoMessage[] messages)
+        => RunPaneAsync(tester, role, () => Task.CompletedTask, messages);
+
+    /// <summary>
+    /// Runs a pane, plays its host sending <paramref name="messages"/>, runs <paramref name="beforeLeaving"/>, then
+    /// leaves, which ends the pane.
+    /// </summary>
+    private static async Task<CommandAppResult> RunPaneAsync(
+        CommandAppTester tester, PaneRole role, Func<Task> beforeLeaving, params InfoMessage[] messages)
     {
         var fakes = tester.Fakes;
         await using var listener = fakes.Panes.Listen(Pipe, role);
@@ -137,8 +225,20 @@ public class PaneCommandTests
             {
                 await host.WriteAsync(message, CancellationToken.None);
             }
+
+            await beforeLeaving();
         }
 
         return await pane;
+    }
+
+    /// <summary>Waits for the pane to have written <paramref name="text"/>.</summary>
+    private static async Task WaitForOutputAsync(PresenterFakes fakes, string text)
+    {
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+        while (!fakes.Console.Output.Contains(text, StringComparison.Ordinal))
+        {
+            await Task.Delay(10, timeout.Token);
+        }
     }
 }

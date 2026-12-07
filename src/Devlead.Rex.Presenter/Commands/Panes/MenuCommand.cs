@@ -1,3 +1,4 @@
+using Devlead.Rex.Presenter.Hosting;
 namespace Devlead.Rex.Presenter.Commands.Panes;
 
 /// <summary>
@@ -7,8 +8,9 @@ public sealed class MenuCommand(
     IAnsiConsole console,
     ResumeStore resumeStore,
     IPaneTransport transport,
-    ProgramResumeReporter programResume)
-    : PaneCommand(console, resumeStore, transport, programResume)
+    ProgramResumeReporter programResume,
+    IResizeSource resizeSource)
+    : PaneCommand(console, resumeStore, transport, programResume, resizeSource)
 {
     protected override PaneRole Role => PaneRole.Menu;
 
