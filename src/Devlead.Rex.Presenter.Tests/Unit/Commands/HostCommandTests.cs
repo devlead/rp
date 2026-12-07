@@ -188,6 +188,8 @@ public class HostCommandTests
         // Given
         using var tester = new CommandAppTester();
         var fakes = tester.Fakes;
+        // Wide enough that the temp folder's path, which differs in length between OSes, never wraps.
+        fakes.Console.Profile.Width = 500;
         var config = fakes.Directory.Write("bad.yaml", "items: []");
 
         // When

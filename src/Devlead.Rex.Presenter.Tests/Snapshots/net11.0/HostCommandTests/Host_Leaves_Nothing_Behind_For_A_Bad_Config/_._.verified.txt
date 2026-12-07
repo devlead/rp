@@ -2,8 +2,7 @@
   result: {
     ExitCode: 1,
     Output:
-Invalid config 
-{Directory}/bad.yaml:
+Invalid config {Directory}/bad.yaml:
   The config has no items.
 
   },

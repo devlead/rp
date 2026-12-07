@@ -21,6 +21,8 @@ public class ValidateCommandTests
     {
         // Given
         using var tester = new CommandAppTester();
+        // Wide enough that the temp folder's path, which differs in length between OSes, never wraps.
+        tester.Fakes.Console.Profile.Width = 500;
         var config = tester.Fakes.Directory.Write("bad.yaml", """
             items:
               - description: No title and nothing to do.
