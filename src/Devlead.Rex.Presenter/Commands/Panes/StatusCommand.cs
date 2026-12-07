@@ -1,3 +1,4 @@
+using Devlead.Rex.Presenter.Hosting;
 namespace Devlead.Rex.Presenter.Commands.Panes;
 
 /// <summary>
@@ -7,21 +8,25 @@ public sealed class StatusCommand(
     IAnsiConsole console,
     ResumeStore resumeStore,
     IPaneTransport transport,
-    ProgramResumeReporter programResume)
-    : PaneCommand(console, resumeStore, transport, programResume)
+    ProgramResumeReporter programResume,
+    IResizeSource resizeSource)
+    : PaneCommand(console, resumeStore, transport, programResume, resizeSource)
 {
     protected override PaneRole Role => PaneRole.Status;
 
     protected override async Task<int> RunAsync(PaneSession pane, PresenterConfig config, JsonLineChannel channel, CancellationToken cancellationToken)
     {
-        Console.Clear();
-        Console.MarkupLine("[grey]No command run yet.[/]");
+        Show(() =>
+        {
+            Console.Clear();
+            Console.MarkupLine("[grey]No command run yet.[/]");
+        });
 
         while (await channel.ReadInfoAsync(cancellationToken) is { } message)
         {
             if (config.Find(message.Path) is { } item)
             {
-                Render(config, item, message);
+                Show(() => Render(config, item, message));
             }
         }
 

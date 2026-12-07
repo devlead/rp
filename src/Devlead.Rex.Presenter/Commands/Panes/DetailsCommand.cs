@@ -1,3 +1,4 @@
+using Devlead.Rex.Presenter.Hosting;
 using Spectre.Console.Rendering;
 
 namespace Devlead.Rex.Presenter.Commands.Panes;
@@ -9,8 +10,9 @@ public sealed class DetailsCommand(
     IAnsiConsole console,
     ResumeStore resumeStore,
     IPaneTransport transport,
-    ProgramResumeReporter programResume)
-    : PaneCommand(console, resumeStore, transport, programResume)
+    ProgramResumeReporter programResume,
+    IResizeSource resizeSource)
+    : PaneCommand(console, resumeStore, transport, programResume, resizeSource)
 {
     protected override PaneRole Role => PaneRole.Details;
 
@@ -18,11 +20,12 @@ public sealed class DetailsCommand(
     {
         // Where the host's preview server listens, so a process in another pane can be pointed at it.
         var server = pane.Id is { } id ? PreviewServerAddress.For(id).ToString() : null;
-        Render(null, null, server);
+        Show(() => Render(null, null, server));
 
         while (await channel.ReadInfoAsync(cancellationToken) is { } message)
         {
-            Render(config.Find(message.Path), message, server);
+            var item = config.Find(message.Path);
+            Show(() => Render(item, message, server));
         }
 
         return 0;

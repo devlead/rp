@@ -4,7 +4,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 namespace Devlead.Rex.Presenter.Tests.Fixtures;
 
 /// <summary>
-/// Everything the app talks to, in memory: the console, Rex, the panes, the commands, Ctrl+C, the clock and the disk.
+/// Everything the app talks to, in memory: the console, Rex, the panes, the commands, Ctrl+C, resizes, the clock and the disk.
 /// </summary>
 public sealed class PresenterFakes : IDisposable
 {
@@ -23,6 +23,8 @@ public sealed class PresenterFakes : IDisposable
     public FakeCommandRunner Runner { get; } = new();
 
     public FakeInterruptSource Interrupts { get; } = new();
+
+    public FakeResizeSource Resizes { get; } = new();
 
     public FakePreviewServerFactory Preview { get; } = new();
 
@@ -48,6 +50,7 @@ public sealed class PresenterFakes : IDisposable
             .Replace(ServiceDescriptor.Singleton<IPaneTransport>(Panes))
             .Replace(ServiceDescriptor.Singleton<ICommandRunner>(Runner))
             .Replace(ServiceDescriptor.Singleton<IInterruptSource>(Interrupts))
+            .Replace(ServiceDescriptor.Singleton<IResizeSource>(Resizes))
             .Replace(ServiceDescriptor.Singleton<IPreviewServerFactory>(Preview))
             .Replace(ServiceDescriptor.Singleton(ResumeStore))
             .Replace(ServiceDescriptor.Singleton(new ProgramStatusReporter(StatusReports, "rp")))

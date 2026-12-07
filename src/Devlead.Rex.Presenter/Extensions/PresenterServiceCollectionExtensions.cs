@@ -16,6 +16,7 @@ public static class PresenterServiceCollectionExtensions
             services.TryAddSingleton(provider => new ResumeStore(ResumeStore.DefaultDirectory, provider.GetRequiredService<TimeProvider>()));
             services.TryAddSingleton<IPaneTransport, NamedPipePaneTransport>();
             services.TryAddSingleton<IInterruptSource, ConsoleInterruptSource>();
+            services.TryAddSingleton<IResizeSource, ConsoleResizeSource>();
             services.TryAddSingleton<ICommandRunner, CommandRunner>();
             services.TryAddSingleton<SourceHighlighter>();
             services.TryAddSingleton<IPreviewServerFactory, PreviewServerFactory>();

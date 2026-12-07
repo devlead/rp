@@ -1,3 +1,4 @@
+using Devlead.Rex.Presenter.Hosting;
 using Spectre.Console.Rendering;
 
 namespace Devlead.Rex.Presenter.Commands.Panes;
@@ -10,14 +11,15 @@ public sealed class InfoCommand(
     ResumeStore resumeStore,
     IPaneTransport transport,
     ProgramResumeReporter programResume,
+    IResizeSource resizeSource,
     SourceHighlighter highlighter)
-    : PaneCommand(console, resumeStore, transport, programResume)
+    : PaneCommand(console, resumeStore, transport, programResume, resizeSource)
 {
     protected override PaneRole Role => PaneRole.Info;
 
     protected override async Task<int> RunAsync(PaneSession pane, PresenterConfig config, JsonLineChannel channel, CancellationToken cancellationToken)
     {
-        Render(null, null, null);
+        Show(() => Render(null, null, null));
 
         // Where the preview server moved the view, if it did, for the item it moved it for.
         Followed? followed = null;
@@ -29,22 +31,22 @@ public sealed class InfoCommand(
             {
                 case InfoMessage.Follow { Source: null, Focus: null, Line: null }:
                     followed = null;
-                    Render(item, item?.Source, item?.Focus);
+                    Show(() => Render(item, item?.Source, item?.Focus));
                     break;
 
                 // Another line, or another file. Without a source, the line is in the file already shown.
                 case InfoMessage.Follow { Source: var source, Focus: var focus, Line: var line }:
-                    followed = new(message.Path, source ?? followed?.Source ?? item?.Source, focus, line);
-                    Render(item, followed.Source, followed.Focus, followed.Line);
+                    var view = followed = new(message.Path, source ?? followed?.Source ?? item?.Source, focus, line);
+                    Show(() => Render(item, view.Source, view.Focus, view.Line));
                     break;
 
                 // The run ended. The view stays where the command left it, such as on the step that failed.
-                case InfoMessage.Done or InfoMessage.Failed when followed is { } view && view.Path.SequenceEqual(message.Path):
+                case InfoMessage.Done or InfoMessage.Failed when followed is { } shown && shown.Path.SequenceEqual(message.Path):
                     break;
 
                 default:
                     followed = null;
-                    Render(item, item?.Source, item?.Focus);
+                    Show(() => Render(item, item?.Source, item?.Focus));
                     break;
             }
         }
