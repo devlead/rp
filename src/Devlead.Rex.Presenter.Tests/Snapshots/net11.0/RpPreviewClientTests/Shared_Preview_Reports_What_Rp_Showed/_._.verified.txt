@@ -1,0 +1,9 @@
+﻿{
+  Shown: True, True, False,
+  Available: yes,
+  Received: [
+    focus source=- focus=Setup(,
+    focus source=- focus=Task("Build"),
+    reset
+  ]
+}

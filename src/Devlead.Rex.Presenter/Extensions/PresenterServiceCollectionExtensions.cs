@@ -19,7 +19,6 @@ public static class PresenterServiceCollectionExtensions
             services.TryAddSingleton<ICommandRunner, CommandRunner>();
             services.TryAddSingleton<SourceHighlighter>();
             services.TryAddSingleton<IPreviewServerFactory, PreviewServerFactory>();
-            services.TryAddSingleton<PreviewClient>();
             return services;
         }
     }

@@ -1,0 +1,12 @@
+﻿{
+  No script, Setup: (none),
+  No script, Task: -: "Build",
+  Setup: 3: Setup<BuildData>(,
+  Task Build: 8: .Then("Build"),
+  Task Clean: 5: Task("Clean"),
+  Task Default: 10: var target = Argument("target", "Default");,
+  Task Missing: -: "Missing",
+  Task Pack: 9: .Then("Pack"),
+  Task Restore: 7: Task<BuildData>( "Restore" ),
+  Teardown: 11: Teardown(context => { });
+}

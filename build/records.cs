@@ -32,6 +32,17 @@ public record BuildData(
     // The framework-dependent rp.any package, extracted, to run through dotnet.
     public DirectoryPath IntegrationTestAnyToolPath => IntegrationTestPath.Combine("any");
 
+    // A Cake.Sdk build that references the packed rp.Cake.
+    public DirectoryPath IntegrationTestCakePath => IntegrationTestPath.Combine("cake");
+
+    // rp with its RID packages, and the libraries for code that rp runs.
+    public FilePath[] PackProjectPaths =>
+    [
+        ToolProjectPath,
+        ProjectRoot.CombineWithFilePath("Devlead.Rex.Presenter.Client/Devlead.Rex.Presenter.Client.csproj"),
+        ProjectRoot.CombineWithFilePath("Devlead.Rex.Presenter.Cake/Devlead.Rex.Presenter.Cake.csproj"),
+    ];
+
     public string? GitHubNuGetSource { get; } = System.Environment.GetEnvironmentVariable("GH_PACKAGES_NUGET_SOURCE");
     public string? GitHubNuGetApiKey { get; } = System.Environment.GetEnvironmentVariable("GITHUB_TOKEN");
 

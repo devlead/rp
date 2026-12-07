@@ -87,6 +87,15 @@ items:
         command: dotnet
         args: [tour/rp/follow.cs]
 
+      - title: Follow a Cake build
+        description: >-
+          A Cake build with rp.Cake referenced and nothing else: the preview shows Setup, each task as it starts, and
+          Teardown, and stays on a task that fails. Inside a task, RpFocus moves it to a finer step.
+        source: tour/rp/pipeline.cs
+        focus: Setup(
+        command: dotnet
+        args: [tour/rp/pipeline.cs]
+
       - title: Validate
         description: >-
           rp validate checks a config without Rex, and shows the menu. It needs rp on your PATH, as

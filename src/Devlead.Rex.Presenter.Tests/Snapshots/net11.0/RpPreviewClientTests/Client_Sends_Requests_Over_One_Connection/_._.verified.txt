@@ -1,0 +1,29 @@
+﻿{
+  App: rp,
+  Protocol: 1,
+  Replies: [
+    {
+      Ok: true
+    },
+    {
+      Ok: true
+    },
+    {
+      Ok: true
+    },
+    {
+      Ok: true
+    },
+    {
+      Ok: false,
+      Error: Nothing to reset.
+    }
+  ],
+  Received: [
+    focus source=- focus=Task("Build"),
+    focus source={CurrentDirectory}/demo.cs focus=// Part 2,
+    focus source=- focus=Part 3 line=3,
+    focus source=- focus=-,
+    reset
+  ]
+}

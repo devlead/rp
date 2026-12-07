@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    rp.Client: the preview server's protocol, and clients for it, so any .NET app or file-based app that rp runs can
+    move rp's Info pane. rp itself references it for the protocol and for rp preview.
+  -->
+  <PropertyGroup>
+    <PackageId>rp.Client</PackageId>
+    <IsAotCompatible>true</IsAotCompatible>
+    <IsPackable>true</IsPackable>
+    <PackageDescription>Move rp's Info pane from the code rp runs: RpPreview.Focus("Task(\"Build\")") shows the line that's running. Does nothing outside rp.</PackageDescription>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon/rp.png</PackageIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../../icon/LICENSE.md" Pack="true" PackagePath="icon" />
+    <None Include="../../icon/rp.png" Pack="true" PackagePath="icon" />
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Devlead.Rex.Presenter.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Devlead.Rex.Client.Api" />
+    <Using Include="System.Text" />
+    <Using Include="System.Text.Json" />
+    <Using Include="System.Text.Json.Serialization" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Devlead.Rex.Client" />
+  </ItemGroup>
+
+</Project>

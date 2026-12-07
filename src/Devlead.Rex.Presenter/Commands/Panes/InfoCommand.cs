@@ -27,15 +27,15 @@ public sealed class InfoCommand(
             var item = config.Find(message.Path);
             switch (message)
             {
-                case InfoMessage.Follow { Source: null, Focus: null }:
+                case InfoMessage.Follow { Source: null, Focus: null, Line: null }:
                     followed = null;
                     Render(item, item?.Source, item?.Focus);
                     break;
 
                 // Another line, or another file. Without a source, the line is in the file already shown.
-                case InfoMessage.Follow { Source: var source, Focus: var focus }:
-                    followed = new(message.Path, source ?? followed?.Source ?? item?.Source, focus);
-                    Render(item, followed.Source, followed.Focus);
+                case InfoMessage.Follow { Source: var source, Focus: var focus, Line: var line }:
+                    followed = new(message.Path, source ?? followed?.Source ?? item?.Source, focus, line);
+                    Render(item, followed.Source, followed.Focus, followed.Line);
                     break;
 
                 // The run ended. The view stays where the command left it, such as on the step that failed.
@@ -52,9 +52,9 @@ public sealed class InfoCommand(
         return 0;
     }
 
-    private sealed record Followed(int[] Path, string? Source, string? Focus);
+    private sealed record Followed(int[] Path, string? Source, string? Focus, int? Line);
 
-    private void Render(MenuItemConfig? item, string? source, string? focus)
+    private void Render(MenuItemConfig? item, string? source, string? focus, int? line = null)
     {
         Console.Clear();
 
@@ -65,10 +65,10 @@ public sealed class InfoCommand(
         }
 
         // No border: the host puts the file name in the pane title, and the source gets the whole pane.
-        Console.Write(RenderSource(item, source, focus));
+        Console.Write(RenderSource(item, source, focus, line));
     }
 
-    private IRenderable RenderSource(MenuItemConfig? item, string? source, string? focus)
+    private IRenderable RenderSource(MenuItemConfig? item, string? source, string? focus, int? line)
     {
         if (source is null)
         {
@@ -81,6 +81,6 @@ public sealed class InfoCommand(
         }
 
         // Keep the source within the pane, leaving the line the cursor ends on.
-        return highlighter.Highlight(source, Math.Max(3, Console.Profile.Height - 1), Console.Profile.Width, focus);
+        return highlighter.Highlight(source, Math.Max(3, Console.Profile.Height - 1), Console.Profile.Width, focus, line);
     }
 }

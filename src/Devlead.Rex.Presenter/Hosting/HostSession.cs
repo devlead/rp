@@ -56,7 +56,7 @@ public sealed partial class HostSession(
         await using var panes = new PaneConnections(transport, state.Pipe);
         await using var preview = previewServers.Start(start.Id, AnswerPreviewAsync);
         commandEnvironment = preview is { Endpoint: var endpoint }
-            ? new() { [PreviewServerAddress.Variable] = endpoint.ToString() }
+            ? new() { [RpServer.Variable] = endpoint.ToString() }
             : [];
         var failed = false;
 

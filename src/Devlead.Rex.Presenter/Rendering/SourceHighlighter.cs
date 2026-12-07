@@ -24,18 +24,22 @@ public sealed class SourceHighlighter
 
     /// <summary>
     /// Highlights the file at <paramref name="path"/> in at most <paramref name="maxLines"/> rows, markers included.
-    /// The preview starts at the first line containing <paramref name="focus"/>, if one does. Lines wider than
+    /// The preview starts at <paramref name="line"/>, counted from 1, else at the first line containing
+    /// <paramref name="focus"/>, if one does. Lines wider than
     /// <paramref name="maxWidth"/> wrap at a word, continuing at their own indent, or under the text of a comment.
     /// </summary>
-    public Paragraph Highlight(string path, int maxLines, int maxWidth, string? focus = null)
+    public Paragraph Highlight(string path, int maxLines, int maxWidth, string? focus = null, int? line = null)
     {
         maxWidth = Math.Max(2, maxWidth);
         maxLines = Math.Max(1, maxLines);
         List<string> lines = [.. File.ReadLines(path).Select(Expand)];
 
-        var first = string.IsNullOrEmpty(focus)
-            ? 0
-            : Math.Max(0, lines.FindIndex(line => line.Contains(focus, StringComparison.Ordinal)));
+        var first = (line, focus) switch
+        {
+            ({ } number, _) when number > 0 => Math.Min(number, Math.Max(1, lines.Count)) - 1,
+            (_, { Length: > 0 } text) => Math.Max(0, lines.FindIndex(candidate => candidate.Contains(text, StringComparison.Ordinal))),
+            _ => 0,
+        };
 
         // Every line takes at least a row, so no more than maxLines lines can show.
         var shown = Prepare(path, lines, first, Math.Min(lines.Count, first + maxLines), maxWidth);
