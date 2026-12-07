@@ -9,6 +9,7 @@ namespace Devlead.Rex.Presenter.Ipc;
 [JsonDerivedType(typeof(Failed), "failed")]
 [JsonDerivedType(typeof(Restored), "restored")]
 [JsonDerivedType(typeof(Preview), "preview")]
+[JsonDerivedType(typeof(Follow), "follow")]
 public closed record InfoMessage(int[] Path)
 {
     public sealed record Running(int[] Path) : InfoMessage(Path);
@@ -23,4 +24,10 @@ public closed record InfoMessage(int[] Path)
 
     /// <summary>A preview-only item: its source is shown, and nothing runs.</summary>
     public sealed record Preview(int[] Path) : InfoMessage(Path);
+
+    /// <summary>
+    /// What the preview server was asked to show: <paramref name="Source"/> in place of the item's, and the preview
+    /// from <paramref name="Focus"/>. Both null go back to the item's own. Only the info pane gets it.
+    /// </summary>
+    public sealed record Follow(int[] Path, string? Source, string? Focus) : InfoMessage(Path);
 }

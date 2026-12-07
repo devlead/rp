@@ -1,0 +1,6 @@
+﻿{
+  ExitCode: 1,
+  Output:
+Source not found: cake.cs
+
+}

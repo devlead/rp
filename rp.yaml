@@ -79,6 +79,14 @@ items:
             description: Previews can nest too.
             source: tour/rp/exit.cs
 
+      - title: Follow the code
+        description: >-
+          rp sets RP_SERVER for the commands it runs. A command that tells it a line moves this preview there, as a
+          build can for each step it starts. Watch the Info pane move through the file, then to another one.
+        source: tour/rp/follow.cs
+        command: dotnet
+        args: [tour/rp/follow.cs]
+
       - title: Validate
         description: >-
           rp validate checks a config without Rex, and shows the menu. It needs rp on your PATH, as

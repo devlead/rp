@@ -16,12 +16,16 @@ public sealed class FakeCommandRunner : ICommandRunner
     /// <summary>The command lines run, in order.</summary>
     public IReadOnlyList<string> Runs => [.. runs];
 
+    /// <summary>What rp added to the last run's environment.</summary>
+    public IReadOnlyDictionary<string, string> Environment { get; private set; } = new Dictionary<string, string>();
+
     /// <summary>Completes when a run starts.</summary>
     public TaskCompletionSource Started { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
-    public Task<CommandResult> RunAsync(MenuItemConfig item, CancellationToken cancellationToken)
+    public Task<CommandResult> RunAsync(MenuItemConfig item, IReadOnlyDictionary<string, string> environment, CancellationToken cancellationToken)
     {
         runs.Enqueue(item.CommandLine);
+        Environment = environment;
         Started.TrySetResult();
         return Run(item, cancellationToken);
     }

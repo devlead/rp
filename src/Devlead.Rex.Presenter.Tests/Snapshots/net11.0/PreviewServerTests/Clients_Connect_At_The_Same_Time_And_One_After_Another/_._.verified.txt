@@ -1,0 +1,31 @@
+﻿{
+  Together: [
+    {
+      Ok: true
+    },
+    {
+      Ok: true
+    },
+    {
+      Ok: true
+    },
+    {
+      Ok: true
+    },
+    {
+      Ok: true
+    }
+  ],
+  After: {
+    Ok: false,
+    Error: Nothing to reset.
+  },
+  Received: [
+    focus source=- focus=Line 1,
+    focus source=- focus=Line 2,
+    focus source=- focus=Line 3,
+    focus source=- focus=Line 4,
+    focus source=- focus=Line 5,
+    reset
+  ]
+}

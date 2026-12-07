@@ -22,7 +22,7 @@ The package for your platform includes the .NET runtime, so Windows, Linux (glib
 
 This repository's own [rp.yaml](rp.yaml) is a tour, so cloning it and running `rp` at its root in a Rex terminal is a quick way to see rp in action:
 
-- **rp** walks through rp's own features: previews, focus lines, arguments, working directory and environment, live output and Ctrl+C, exit codes, nested menus and `validate`.
+- **rp** walks through rp's own features: previews, focus lines, arguments, working directory and environment, live output and Ctrl+C, exit codes, nested menus, following the running code, and `validate`.
 - **Devlead.Rex.Client** shows the .NET client for Rex that rp is built on, one C# file per feature: panes, tabs and layouts, file copy, port forwarding, program status, events and the lower-level API. Each step cleans up after itself.
 - **Other** has scripts in other languages, which need pwsh, Python, Node and git.
 
@@ -50,6 +50,8 @@ rp opens these panes around the pane it runs in, which shows each step's output:
 | Command | The command line being run.                              |
 
 `rp --rex-cli` talks to Rex through the `rex` CLI instead of its API.
+
+`rp preview` moves the Info pane from the command that's running; see [Follow the running code](#follow-the-running-code).
 
 ### Check a config
 
@@ -88,6 +90,69 @@ items:
 
 - Every item needs a `title`, plus a `command`, sub-`items` or a `source` to preview.
 - Relative paths resolve against the config file's folder, and commands run from there unless `workingDirectory` says otherwise.
+
+## Follow the running code
+
+While a step runs, its preview can follow along: a build can show each task's code as the task starts. rp runs a small server for this, and sets `RP_SERVER` to its address for every command it runs, the way Rex sets `REX_SERVER`. The address is a named pipe on Windows and a Unix socket elsewhere, only open to you, and the Details pane shows it.
+
+From a script, or anything else with rp on its path:
+
+```
+rp preview focus 'Task("Build")'
+rp preview focus 'Main(' --source src/Program.cs
+rp preview reset
+```
+
+Outside rp, `RP_SERVER` isn't set and `rp preview` does nothing, so scripts can call it either way. `--server` points it at the address from another pane's Details.
+
+The protocol is one JSON object per line. On connect rp sends `{"type":"hello","app":"rp","version":"…","protocol":1}`, then answers each request with `{"ok":true}` or `{"ok":false,"error":"…"}`:
+
+| Request | Shows |
+|---------|-------|
+| `{"type":"focus","focus":"Task(\"Build\")"}` | The current source, from the first line containing the text. |
+| `{"type":"focus","source":"build/cake.cs","focus":"…"}` | Another file. A relative path is relative to the config's folder. |
+| `{"type":"reset"}` | The selected item's own source and focus. |
+
+The preview stays where the command leaves it, so a failed build stays on the step that failed, until you select an item.
+
+From C#, [Devlead.Rex.Client](https://www.nuget.org/packages/Devlead.Rex.Client) reads the address and connects, as in this Cake `TaskSetup`:
+
+```csharp
+#:package Devlead.Rex.Client@2026.12.7.9
+
+using System.Text.Json.Nodes;
+using Devlead.Rex.Client.Api;
+
+TaskSetup(context => RpPreview.Focus($"Task(\"{context.Task.Name}\")"));
+
+static class RpPreview
+{
+    private static StreamReader? reader;
+    private static StreamWriter? writer;
+
+    public static void Focus(string focus)
+    {
+        try
+        {
+            if (writer is null && RexEndpoint.TryParse(Environment.GetEnvironmentVariable("RP_SERVER"), out var endpoint))
+            {
+                var stream = new RexStreamConnector().ConnectAsync(endpoint, CancellationToken.None).AsTask().GetAwaiter().GetResult();
+                (reader, writer) = (new(stream), new(stream) { AutoFlush = true });
+                reader.ReadLine(); // hello
+            }
+
+            writer?.WriteLine(new JsonObject { ["type"] = "focus", ["focus"] = focus }.ToJsonString());
+            reader?.ReadLine(); // {"ok":true}
+        }
+        catch (Exception ex) when (ex is IOException or TimeoutException)
+        {
+            writer = null; // rp went away; the build carries on without it.
+        }
+    }
+}
+```
+
+The tour's [Follow the code](tour/rp/follow.cs) step does the same in a file-based app.
 
 ## Resume
 

@@ -213,6 +213,101 @@ public class HostCommandTests
         await Verify(result);
     }
 
+    [Test]
+    public async Task Host_Follows_Preview_Requests_While_A_Command_Runs()
+    {
+        // Given
+        using var tester = new CommandAppTester();
+        var fakes = tester.Fakes;
+        var finish = new TaskCompletionSource<CommandResult>(TaskCreationOptions.RunContinuationsAsynchronously);
+        fakes.Runner.Run = (_, _) => finish.Task;
+        var host = tester.RunAsync("host", "--config", fakes.Directory.ConfigPath);
+        await using var panes = await HostPanes.ConnectAsync(fakes.Panes);
+
+        // When
+        await panes.SendAsync(new MenuMessage.Select([0]));
+        var running = await panes.ReceiveAsync();
+        await fakes.Runner.Started.Task;
+        PreviewReply[] replies =
+        [
+            await fakes.Preview.SendAsync(new PreviewRequest.Show(null, "Console.WriteLine")),
+            await fakes.Preview.SendAsync(new PreviewRequest.Show("ci.yml", "push")),
+            await fakes.Preview.SendAsync(new PreviewRequest.Show("missing.cs", null)),
+            await fakes.Preview.SendAsync(new PreviewRequest.Reset()),
+        ];
+        InfoMessage?[] followed = [await panes.ReceiveAsync(), await panes.ReceiveAsync(), await panes.ReceiveAsync()];
+        finish.SetResult(new CommandResult.Exited(0, TimeSpan.FromMilliseconds(1500)));
+        var done = await panes.ReceiveAsync();
+        await panes.SendAsync(new MenuMessage.Quit());
+        var result = await host;
+
+        // Then
+        await Verify(new
+        {
+            result,
+            Info = new[] { running }.Concat(followed).Append(done)
+                .Select(message => JsonSerializer.Serialize(message, IpcJsonContext.Default.InfoMessage)),
+            Replies = replies,
+            fakes.Runner.Environment,
+            fakes.Rex.Calls,
+        });
+    }
+
+    [Test]
+    public async Task Host_Answers_Preview_Requests_Before_Anything_Is_Selected()
+    {
+        // Given
+        using var tester = new CommandAppTester();
+        var fakes = tester.Fakes;
+        var host = tester.RunAsync("host", "--config", fakes.Directory.ConfigPath);
+        await using var panes = await HostPanes.ConnectAsync(fakes.Panes);
+        await WaitForAsync(() => fakes.ReadStatusReports().Count > 0);
+
+        // When
+        PreviewReply[] replies =
+        [
+            await fakes.Preview.SendAsync(new PreviewRequest.Show(null, "Hello")),
+            await fakes.Preview.SendAsync(new PreviewRequest.Reset()),
+            await fakes.Preview.SendAsync(new PreviewRequest.Show("hello.cs", "Hello")),
+        ];
+        var followed = await panes.ReceiveAsync();
+        await panes.SendAsync(new MenuMessage.Quit());
+        var result = await host;
+
+        // Then
+        await Verify(new
+        {
+            result.ExitCode,
+            Replies = replies,
+            Followed = JsonSerializer.Serialize(followed, IpcJsonContext.Default.InfoMessage),
+        });
+    }
+
+    [Test]
+    public async Task Host_Runs_Commands_Without_RP_SERVER_When_It_Cant_Listen()
+    {
+        // Given
+        using var tester = new CommandAppTester();
+        var fakes = tester.Fakes;
+        fakes.Preview.Unavailable = true;
+        var host = tester.RunAsync("host", "--config", fakes.Directory.ConfigPath);
+        await using var panes = await HostPanes.ConnectAsync(fakes.Panes);
+
+        // When
+        await panes.SendAsync(new MenuMessage.Select([0]));
+        InfoMessage?[] info = [await panes.ReceiveAsync(), await panes.ReceiveAsync()];
+        await panes.SendAsync(new MenuMessage.Quit());
+        var result = await host;
+
+        // Then
+        await Verify(new
+        {
+            result.ExitCode,
+            Info = info.Length,
+            RpServer = fakes.Runner.Environment.GetValueOrDefault(PreviewServerAddress.Variable, "(not set)"),
+        });
+    }
+
     private static SettingsTask VerifyHost(PresenterFakes fakes, CommandAppResult result, InfoMessage?[] info)
         => Verify(new
         {

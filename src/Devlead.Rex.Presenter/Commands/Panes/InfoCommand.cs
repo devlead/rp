@@ -17,35 +17,62 @@ public sealed class InfoCommand(
 
     protected override async Task<int> RunAsync(PaneSession pane, PresenterConfig config, JsonLineChannel channel, CancellationToken cancellationToken)
     {
-        Render(null);
+        Render(null, null, null);
+
+        // Where the preview server moved the view, if it did, for the item it moved it for.
+        Followed? followed = null;
 
         while (await channel.ReadInfoAsync(cancellationToken) is { } message)
         {
-            Render(config.Find(message.Path));
+            var item = config.Find(message.Path);
+            switch (message)
+            {
+                case InfoMessage.Follow { Source: null, Focus: null }:
+                    followed = null;
+                    Render(item, item?.Source, item?.Focus);
+                    break;
+
+                // Another line, or another file. Without a source, the line is in the file already shown.
+                case InfoMessage.Follow { Source: var source, Focus: var focus }:
+                    followed = new(message.Path, source ?? followed?.Source ?? item?.Source, focus);
+                    Render(item, followed.Source, followed.Focus);
+                    break;
+
+                // The run ended. The view stays where the command left it, such as on the step that failed.
+                case InfoMessage.Done or InfoMessage.Failed when followed is { } view && view.Path.SequenceEqual(message.Path):
+                    break;
+
+                default:
+                    followed = null;
+                    Render(item, item?.Source, item?.Focus);
+                    break;
+            }
         }
 
         return 0;
     }
 
-    private void Render(MenuItemConfig? item)
+    private sealed record Followed(int[] Path, string? Source, string? Focus);
+
+    private void Render(MenuItemConfig? item, string? source, string? focus)
     {
         Console.Clear();
 
-        if (item is null)
+        if (item is null && source is null)
         {
             Console.MarkupLine("[grey]Select an item in the menu.[/]");
             return;
         }
 
         // No border: the host puts the file name in the pane title, and the source gets the whole pane.
-        Console.Write(RenderSource(item));
+        Console.Write(RenderSource(item, source, focus));
     }
 
-    private IRenderable RenderSource(MenuItemConfig item)
+    private IRenderable RenderSource(MenuItemConfig? item, string? source, string? focus)
     {
-        if (item.Source is not { } source)
+        if (source is null)
         {
-            return new Text(item.CommandLine);
+            return new Text(item?.CommandLine ?? string.Empty);
         }
 
         if (!File.Exists(source))
@@ -54,6 +81,6 @@ public sealed class InfoCommand(
         }
 
         // Keep the source within the pane, leaving the line the cursor ends on.
-        return highlighter.Highlight(source, Math.Max(3, Console.Profile.Height - 1), Console.Profile.Width, item.Focus);
+        return highlighter.Highlight(source, Math.Max(3, Console.Profile.Height - 1), Console.Profile.Width, focus);
     }
 }

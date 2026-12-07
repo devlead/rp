@@ -46,6 +46,7 @@
     <Using Include="Devlead.Rex.Presenter.Rendering" />
     <Using Include="Devlead.Rex.Presenter.Resume" />
     <Using Include="Devlead.Rex.Presenter.Running" />
+    <Using Include="Devlead.Rex.Presenter.Signals" />
   </ItemGroup>
 
   <ItemGroup>

@@ -17,10 +17,14 @@ public sealed partial class HostSession
     private async Task LabelPanesAsync(MenuItemConfig item, CancellationToken cancellationToken)
     {
         await rex.SetBlockLabelAsync(start.HostBlock, PaneLabels.Label(PaneLabels.Output, item.Title), cancellationToken);
-        await rex.SetBlockLabelAsync(
-            Layout.Info,
-            item.Source is { } source ? PaneLabels.Label(PaneLabels.Info, Path.GetFileName(source)) : PaneLabels.Info,
-            cancellationToken);
+        await LabelInfoAsync(item.Source, cancellationToken);
         await rex.SetBlockLabelAsync(Layout.Details, PaneLabels.Label(PaneLabels.Details, item.Title), cancellationToken);
     }
+
+    /// <summary>The info pane's title names the file it shows: "Info - hello.cs".</summary>
+    private Task LabelInfoAsync(string? source, CancellationToken cancellationToken)
+        => rex.SetBlockLabelAsync(
+            Layout.Info,
+            source is not null ? PaneLabels.Label(PaneLabels.Info, Path.GetFileName(source)) : PaneLabels.Info,
+            cancellationToken);
 }

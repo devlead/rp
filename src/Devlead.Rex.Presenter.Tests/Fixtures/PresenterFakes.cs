@@ -24,6 +24,8 @@ public sealed class PresenterFakes : IDisposable
 
     public FakeInterruptSource Interrupts { get; } = new();
 
+    public FakePreviewServerFactory Preview { get; } = new();
+
     public FakeTimeProvider Time { get; } = new(new DateTimeOffset(2026, 12, 5, 12, 0, 0, TimeSpan.Zero));
 
     public TestDirectory Directory { get; } = new();
@@ -46,6 +48,7 @@ public sealed class PresenterFakes : IDisposable
             .Replace(ServiceDescriptor.Singleton<IPaneTransport>(Panes))
             .Replace(ServiceDescriptor.Singleton<ICommandRunner>(Runner))
             .Replace(ServiceDescriptor.Singleton<IInterruptSource>(Interrupts))
+            .Replace(ServiceDescriptor.Singleton<IPreviewServerFactory>(Preview))
             .Replace(ServiceDescriptor.Singleton(ResumeStore))
             .Replace(ServiceDescriptor.Singleton(new ProgramStatusReporter(StatusReports, "rp")))
             .Replace(ServiceDescriptor.Singleton(new ProgramResumeReporter(null, null)))

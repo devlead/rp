@@ -1,0 +1,12 @@
+﻿{
+  badAddress: {
+    ExitCode: 1,
+    Output:
+Not a preview server address: ssh://somewhere
+
+  },
+  Nothing: {
+    ExitCode: -1,
+    Error: CommandRuntimeException: Give the text to focus, a --source, or both.
+  }
+}

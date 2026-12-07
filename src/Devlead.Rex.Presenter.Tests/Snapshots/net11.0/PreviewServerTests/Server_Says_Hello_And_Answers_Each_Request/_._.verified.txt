@@ -1,0 +1,16 @@
+﻿{
+  Hello: {"type":"hello","app":"rp","version":"{Version}","protocol":1},
+  Replies: [
+    {"ok":true},
+    {"ok":true},
+    {"ok":false,"error":"Nothing to reset."},
+    {"ok":false,"error":"Not a preview request: Read unrecognized type discriminator id \u0027jump\u0027. Path: $ | LineNumber: 0 | BytePositionInLine: 15."},
+    {"ok":false,"error":"Not a preview request: \u0027not json\u0027 is an invalid JSON literal. Expected the literal \u0027null\u0027. Path: $ | LineNumber: 0 | BytePositionInLine: 1."},
+    {"ok":false,"error":"Not a preview request: The JSON payload for polymorphic interface or abstract type \u0027Devlead.Rex.Presenter.Signals.PreviewRequest\u0027 must specify a type discriminator. Path: $ | LineNumber: 0 | BytePositionInLine: 9."}
+  ],
+  Received: [
+    focus source=- focus=Task("Build"),
+    focus source=cake.cs focus=Setup(,
+    reset
+  ]
+}

@@ -1,0 +1,13 @@
+﻿{
+  ExitCodes: [
+    0,
+    0,
+    0
+  ],
+  Output: ,
+  Received: [
+    focus source=- focus=Task("Build"),
+    focus source=cake.cs focus=-,
+    reset
+  ]
+}
