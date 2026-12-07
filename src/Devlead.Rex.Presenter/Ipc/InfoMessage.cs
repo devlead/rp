@@ -27,7 +27,12 @@ public closed record InfoMessage(int[] Path)
 
     /// <summary>
     /// What the preview server was asked to show: <paramref name="Source"/> in place of the item's, and the preview
-    /// from <paramref name="Focus"/>. Both null go back to the item's own. Only the info pane gets it.
+    /// from <paramref name="Line"/> or <paramref name="Focus"/>. All null go back to the item's own. Only the info pane
+    /// gets it.
     /// </summary>
-    public sealed record Follow(int[] Path, string? Source, string? Focus) : InfoMessage(Path);
+    public sealed record Follow(
+        int[] Path,
+        string? Source,
+        string? Focus,
+        [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? Line = null) : InfoMessage(Path);
 }

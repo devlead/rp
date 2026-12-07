@@ -1,4 +1,4 @@
-namespace Devlead.Rex.Presenter.Signals;
+namespace Devlead.Rex.Presenter.Client;
 
 /// <summary>
 /// Source-generated JSON for the preview server's protocol. Clients may send "type" anywhere in the object.

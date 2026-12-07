@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    rp.Cake: a Cake module that moves rp's Info pane to each task as it starts. Cake.Sdk registers modules from the
+    packages a script references, so #:package rp.Cake is all a build needs.
+  -->
+  <PropertyGroup>
+    <PackageId>rp.Cake</PackageId>
+    <IsPackable>true</IsPackable>
+    <PackageDescription>Lets rp's Info pane follow a Cake build: Setup, each task as it starts, and Teardown. Add #:package rp.Cake to a Cake.Sdk script; outside rp it does nothing.</PackageDescription>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon/rp.png</PackageIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../../icon/LICENSE.md" Pack="true" PackagePath="icon" />
+    <None Include="../../icon/rp.png" Pack="true" PackagePath="icon" />
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Devlead.Rex.Presenter.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Cake.Core" />
+    <Using Include="Cake.Core.Annotations" />
+    <Using Include="Cake.Core.Diagnostics" />
+    <Using Include="Cake.Core.IO" />
+    <Using Include="Devlead.Rex.Presenter.Client" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Cake.Core" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Devlead.Rex.Presenter.Client\Devlead.Rex.Presenter.Client.csproj" />
+  </ItemGroup>
+
+</Project>

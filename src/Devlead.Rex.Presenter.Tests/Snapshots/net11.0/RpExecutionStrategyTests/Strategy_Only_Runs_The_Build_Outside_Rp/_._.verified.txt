@@ -1,0 +1,13 @@
+﻿{
+  Focused: 0,
+  Calls: [
+    Setup,
+    TaskSetup Clean,
+    Execute Clean,
+    TaskTeardown,
+    TaskSetup Build,
+    Execute Build,
+    TaskTeardown,
+    Teardown
+  ]
+}

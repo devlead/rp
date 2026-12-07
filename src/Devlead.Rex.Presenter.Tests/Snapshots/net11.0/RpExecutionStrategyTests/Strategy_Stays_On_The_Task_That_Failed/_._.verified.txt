@@ -1,0 +1,17 @@
+﻿{
+  Error: Build failed.,
+  Focused: [
+    5: Setup<BuildData>(context => new BuildData()); in {Directory}/cake.cs,
+    9: Task("Clean") in {Directory}/cake.cs,
+    12: Task<BuildData>("Build") in {Directory}/cake.cs
+  ],
+  Calls: [
+    Setup,
+    TaskSetup Clean,
+    Execute Clean,
+    TaskTeardown,
+    TaskSetup Build,
+    Execute Build,
+    Teardown
+  ]
+}

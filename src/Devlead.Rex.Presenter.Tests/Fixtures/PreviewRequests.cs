@@ -6,7 +6,7 @@ public static class PreviewRequests
     public static string Describe(PreviewRequest request)
         => request switch
         {
-            PreviewRequest.Show { Source: var source, Focus: var focus } => $"focus source={source ?? "-"} focus={focus ?? "-"}",
+            PreviewRequest.Show { Source: var source, Focus: var focus, Line: var line } => $"focus source={source ?? "-"} focus={focus ?? "-"}{(line is { } number ? $" line={number}" : string.Empty)}",
             PreviewRequest.Reset => "reset",
         };
 }

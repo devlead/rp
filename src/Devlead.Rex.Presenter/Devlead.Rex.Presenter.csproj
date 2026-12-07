@@ -41,6 +41,7 @@
     <Using Include="Devlead.Rex.Client" />
     <Using Include="Devlead.Rex.Client.Terminal" />
     <Using Include="Devlead.Rex.Presenter.Commands.Settings" />
+    <Using Include="Devlead.Rex.Presenter.Client" />
     <Using Include="Devlead.Rex.Presenter.Config" />
     <Using Include="Devlead.Rex.Presenter.Ipc" />
     <Using Include="Devlead.Rex.Presenter.Rendering" />
@@ -56,6 +57,10 @@
     <PackageReference Include="TextMateSharp.Grammars" />
     <PackageReference Include="Vecc.YamlDotNet.Analyzers.StaticGenerator" />
     <PackageReference Include="YamlDotNet" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Devlead.Rex.Presenter.Client\Devlead.Rex.Presenter.Client.csproj" />
   </ItemGroup>
 
 </Project>

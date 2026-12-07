@@ -1,4 +1,6 @@
 <Solution>
+  <Project Path="Devlead.Rex.Presenter.Cake/Devlead.Rex.Presenter.Cake.csproj" />
+  <Project Path="Devlead.Rex.Presenter.Client/Devlead.Rex.Presenter.Client.csproj" />
   <Project Path="Devlead.Rex.Presenter.Tests/Devlead.Rex.Presenter.Tests.csproj" />
   <Project Path="Devlead.Rex.Presenter/Devlead.Rex.Presenter.csproj" />
 </Solution>

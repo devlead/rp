@@ -11,8 +11,8 @@ public class PreviewCommandTests
     {
         // Given
         using var tester = Tester();
-        var saved = Environment.GetEnvironmentVariable(PreviewServerAddress.Variable);
-        Environment.SetEnvironmentVariable(PreviewServerAddress.Variable, null);
+        var saved = Environment.GetEnvironmentVariable(RpServer.Variable);
+        Environment.SetEnvironmentVariable(RpServer.Variable, null);
 
         // When
         CommandAppResult result;
@@ -22,7 +22,7 @@ public class PreviewCommandTests
         }
         finally
         {
-            Environment.SetEnvironmentVariable(PreviewServerAddress.Variable, saved);
+            Environment.SetEnvironmentVariable(RpServer.Variable, saved);
         }
 
         // Then
@@ -106,10 +106,7 @@ public class PreviewCommandTests
         });
     }
 
-    // The app's Rex connector is faked, and only speaks Rex, so preview requests use the real one.
-    private static CommandAppTester Tester()
-        => new(configureServices: services => services.Replace(
-            ServiceDescriptor.Singleton(new PreviewClient(new Devlead.Rex.Client.Api.RexStreamConnector()))));
+    private static CommandAppTester Tester() => new();
 
     private static (PreviewServer Server, ConcurrentQueue<PreviewRequest> Received) StartServer(PreviewReply reply)
     {

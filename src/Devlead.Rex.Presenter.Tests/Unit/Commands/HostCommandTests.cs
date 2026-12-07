@@ -95,6 +95,9 @@ public class HostCommandTests
         fakes.Interrupts.Interrupt();
         await panes.SendAsync(new MenuMessage.Select([0]));
         InfoMessage?[] second = [await panes.ReceiveAsync(), await panes.ReceiveAsync()];
+
+        // The panes hear the run ended before Rex gets its status, so wait for that too before the next Ctrl+C.
+        await WaitForAsync(() => fakes.ReadStatusReports().Contains("state=error:msg=Hello exited with Ctrl+C"));
         fakes.Time.Advance(TimeSpan.FromSeconds(2));
         fakes.Interrupts.Interrupt();
         var result = await host;
@@ -304,7 +307,7 @@ public class HostCommandTests
         {
             result.ExitCode,
             Info = info.Length,
-            RpServer = fakes.Runner.Environment.GetValueOrDefault(PreviewServerAddress.Variable, "(not set)"),
+            RpServer = fakes.Runner.Environment.GetValueOrDefault(RpServer.Variable, "(not set)"),
         });
     }
 

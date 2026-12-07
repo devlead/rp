@@ -13,6 +13,7 @@
     <Using Include="Devlead.Rex.Client.Extensions" />
     <Using Include="Devlead.Rex.Client.Terminal" />
     <Using Include="Devlead.Rex.Client.Testing" />
+    <Using Include="Devlead.Rex.Presenter.Client" />
     <Using Include="Devlead.Rex.Presenter.Config" />
     <Using Include="Devlead.Rex.Presenter.Extensions" />
     <Using Include="Devlead.Rex.Presenter.Hosting" />
@@ -44,6 +45,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Devlead.Rex.Presenter\Devlead.Rex.Presenter.csproj" />
+    <ProjectReference Include="..\Devlead.Rex.Presenter.Cake\Devlead.Rex.Presenter.Cake.csproj" />
   </ItemGroup>
 
 </Project>

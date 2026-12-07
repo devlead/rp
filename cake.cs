@@ -198,12 +198,13 @@ Task("NuGet-Login")
         )
     )
 .Then("Pack")
-    .Does<BuildData>(
-        static (context, data) => context.DotNetPack(
-            data.ToolProjectPath.FullPath,
+    .DoesForEach<BuildData, FilePath>(
+        static (data, context) => data.PackProjectPaths,
+        static (data, project, context) => context.DotNetPack(
+            project.FullPath,
             new DotNetPackSettings
             {
-                // Each RID package is its own inner build and publish, so pack builds them; Build only built the portable one.
+                // Each RID package of rp is its own inner build and publish, so pack builds them; Build only built the portable one.
                 NoRestore = true,
                 OutputDirectory = data.NuGetOutputPath,
                 MSBuildSettings = data.MSBuildSettings
@@ -265,6 +266,60 @@ Task("NuGet-Login")
 
                 context.Information("dotnet build {0}", data.RepositoryRoot.GetRelativePath(tourFile));
                 Run(context, "dotnet", ProcessArgumentBuilder.FromStrings(["build", tourFile.FullPath, "-p:TreatWarningsAsErrors=true"]));
+            }
+
+            // rp.Cake and rp.Client as a build gets them: a Cake.Sdk script with just the package reference, restored
+            // from this build's packages into a cache of its own, so a rebuild of the same version isn't stale.
+            context.CleanDirectory(data.IntegrationTestCakePath);
+            System.IO.File.WriteAllText(
+                data.IntegrationTestCakePath.CombineWithFilePath("nuget.config").FullPath,
+                $$"""
+                <?xml version="1.0" encoding="utf-8"?>
+                <configuration>
+                  <packageSources>
+                    <clear />
+                    <add key="build" value="{{data.NuGetOutputPath.FullPath}}" />
+                    <add key="nuget" value="https://api.nuget.org/v3/index.json" />
+                  </packageSources>
+                </configuration>
+                """);
+            var cakeScript = data.IntegrationTestCakePath.CombineWithFilePath("build.cs");
+            System.IO.File.WriteAllText(
+                cakeScript.FullPath,
+                $$"""
+                #:sdk Cake.Sdk@7.0.0
+                #:package rp.Cake@{{data.Version}}
+
+                Task("Default")
+                    .Does(() =>
+                    {
+                        if (ServiceProvider.GetService(typeof(IExecutionStrategy)) is not Devlead.Rex.Presenter.Cake.RpExecutionStrategy)
+                        {
+                            throw new CakeException("Cake didn't load rp.Cake's module.");
+                        }
+
+                        if (Devlead.Rex.Presenter.Client.RpPreview.IsAvailable || RpFocus("Default"))
+                        {
+                            throw new CakeException("Without RP_SERVER, there's no rp to follow.");
+                        }
+                    });
+
+                RunTarget("Default");
+                """);
+            context.Information("dotnet {0}", data.RepositoryRoot.GetRelativePath(cakeScript));
+            var cakeExitCode = context.StartProcess("dotnet", new ProcessSettings
+            {
+                Arguments = ProcessArgumentBuilder.FromStrings([cakeScript.FullPath]),
+                WorkingDirectory = data.IntegrationTestCakePath,
+                EnvironmentVariables = new Dictionary<string, string>
+                {
+                    ["NUGET_PACKAGES"] = data.IntegrationTestCakePath.Combine("packages").FullPath,
+                    ["RP_SERVER"] = string.Empty
+                }
+            });
+            if (cakeExitCode != 0)
+            {
+                throw new CakeException(cakeExitCode, $"The rp.Cake check returned {cakeExitCode}.");
             }
 
             // The rp tour steps that need no Rex.

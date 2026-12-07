@@ -19,8 +19,14 @@ public sealed class PreviewFocusSettings : PreviewSettings
     [Description("The file to show, relative to the current folder. Defaults to the file the preview shows.")]
     public string? Source { get; set; }
 
+    [CommandOption("--line <number>")]
+    [Description("Show the preview from this line, counted from 1, in place of the text.")]
+    public int? Line { get; set; }
+
     public override ValidationResult Validate()
-        => Focus is { Length: > 0 } || Source is { Length: > 0 }
-            ? ValidationResult.Success()
-            : ValidationResult.Error("Give the text to focus, a --source, or both.");
+        => Line is <= 0
+            ? ValidationResult.Error("--line counts from 1.")
+            : Focus is { Length: > 0 } || Source is { Length: > 0 } || Line is not null
+                ? ValidationResult.Success()
+                : ValidationResult.Error("Give the text to focus, a --line, a --source, or a mix.");
 }

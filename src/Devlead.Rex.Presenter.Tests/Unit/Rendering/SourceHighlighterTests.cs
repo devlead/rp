@@ -22,6 +22,25 @@ public class SourceHighlighterTests
     }
 
     [Test]
+    public async Task Highlight_Starts_At_A_Line_Number_Before_The_Focus_Text()
+    {
+        // Given
+        var (highlighter, fakes) = ServiceProviderFixture.GetRequiredService<SourceHighlighter, PresenterFakes>();
+        var path = Path.Combine(fakes.Directory.Path, "hello.cs");
+
+        // When
+        var numbered = highlighter.Highlight(path, maxLines: 2, maxWidth: 40, focus: "Hello", line: 2);
+        var past = highlighter.Highlight(path, maxLines: 2, maxWidth: 40, line: 99);
+
+        // Then
+        fakes.Console.Write(numbered);
+        fakes.Console.WriteLine();
+        fakes.Console.WriteLine("---");
+        fakes.Console.Write(past);
+        await Verify(fakes.Console.Output);
+    }
+
+    [Test]
     public async Task Highlight_Wraps_Long_Lines_At_Their_Indent_And_Under_Comments()
     {
         // Given

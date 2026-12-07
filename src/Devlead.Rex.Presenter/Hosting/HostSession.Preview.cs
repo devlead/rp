@@ -26,7 +26,7 @@ public sealed partial class HostSession
                 await LabelInfoAsync(item.Source, cancellationToken);
                 return PreviewReply.Success;
 
-            case PreviewRequest.Show { Source: var requested, Focus: var focus }:
+            case PreviewRequest.Show { Source: var requested, Focus: var focus, Line: var line }:
                 var source = requested is { Length: > 0 } ? Path.GetFullPath(requested, Config.BaseDirectory) : null;
                 if ((source ?? current.Source ?? item?.Source) is not { } file)
                 {
@@ -38,7 +38,7 @@ public sealed partial class HostSession
                     return PreviewReply.Failure($"Source not found: {file}");
                 }
 
-                await panes.SendAsync(PaneRole.Info, new InfoMessage.Follow(item?.Path ?? [], source, focus), cancellationToken);
+                await panes.SendAsync(PaneRole.Info, new InfoMessage.Follow(item?.Path ?? [], source, focus, line), cancellationToken);
                 if (source is not null)
                 {
                     // Unless another item was selected in the meantime, later requests without a source mean this file.

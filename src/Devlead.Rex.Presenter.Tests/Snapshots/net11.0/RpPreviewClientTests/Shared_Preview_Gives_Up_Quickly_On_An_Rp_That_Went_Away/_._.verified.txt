@@ -1,0 +1,6 @@
+﻿{
+  First: False,
+  Second: False,
+  Available: False,
+  WithinASecond: yes
+}

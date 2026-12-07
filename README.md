@@ -51,7 +51,7 @@ rp opens these panes around the pane it runs in, which shows each step's output:
 
 `rp --rex-cli` talks to Rex through the `rex` CLI instead of its API.
 
-`rp preview` moves the Info pane from the command that's running; see [Follow the running code](#follow-the-running-code).
+A running command can move the Info pane, as a build does for each task; see [Follow the running code](#follow-the-running-code).
 
 ### Check a config
 
@@ -93,66 +93,61 @@ items:
 
 ## Follow the running code
 
-While a step runs, its preview can follow along: a build can show each task's code as the task starts. rp runs a small server for this, and sets `RP_SERVER` to its address for every command it runs, the way Rex sets `REX_SERVER`. The address is a named pipe on Windows and a Unix socket elsewhere, only open to you, and the Details pane shows it.
+While a step runs, its preview can follow along: a build can show each task's code as the task starts. rp runs a small server for this, and sets `RP_SERVER` to its address for every command it runs, the way Rex sets `REX_SERVER`. The address is a named pipe on Windows and a Unix socket elsewhere, only open to you, and the Details pane shows it. Outside rp, `RP_SERVER` isn't set, and everything below does nothing, so it can stay in.
+
+The preview stays where the command leaves it, so a failed build stays on the step that failed, until you select an item.
+
+### Cake builds: rp.Cake
+
+[rp.Cake](https://www.nuget.org/packages/rp.Cake) is a Cake module. Referenced from a Cake.Sdk script, it shows the `Setup` line, then each task's `Task("…")` or `.Then("…")` line as the task starts, and the `Teardown` line. Nothing else changes, and a `TaskSetup` the script has keeps working:
+
+```csharp
+#:sdk Cake.Sdk
+#:package rp.Cake@<version>
+```
+
+Inside a task, `RpFocus("DotNetPack(")` moves to a finer step, `RpFocus("<Version>", "Directory.Build.props")` to another file, and `RpReset()` back to the item's own source. A Frosting host adds the module with `UseModule<RpModule>()`. The tour's [Follow a Cake build](tour/rp/pipeline.cs) step shows it.
+
+### Any .NET code: rp.Client
+
+[rp.Client](https://www.nuget.org/packages/rp.Client) reads `RP_SERVER`, connects once, and gives up for good if rp isn't there or goes away. It never throws:
+
+```csharp
+#:package rp.Client@<version>
+
+using Devlead.Rex.Presenter.Client;
+
+RpPreview.Focus("// Part 2");                        // the first line with this text
+RpPreview.Focus("Main(", source: "src/Program.cs");  // another file, relative to the current folder
+RpPreview.Focus(null, line: 42);                     // a line number
+RpPreview.Reset();                                   // back to the item's own source and focus
+```
+
+For rp's replies, `RpPreviewClient` sends the same requests and returns them. The tour's [Follow the code](tour/rp/follow.cs) step shows `RpPreview`.
+
+### Scripts: rp preview
 
 From a script, or anything else with rp on its path:
 
 ```
 rp preview focus 'Task("Build")'
 rp preview focus 'Main(' --source src/Program.cs
+rp preview focus --line 42
 rp preview reset
 ```
 
-Outside rp, `RP_SERVER` isn't set and `rp preview` does nothing, so scripts can call it either way. `--server` points it at the address from another pane's Details.
+`--server` points it at the address from another pane's Details.
 
-The protocol is one JSON object per line. On connect rp sends `{"type":"hello","app":"rp","version":"…","protocol":1}`, then answers each request with `{"ok":true}` or `{"ok":false,"error":"…"}`:
+### The protocol
+
+For other languages: one JSON object per line. On connect rp sends `{"type":"hello","app":"rp","version":"…","protocol":1}`, then answers each request with `{"ok":true}` or `{"ok":false,"error":"…"}`:
 
 | Request | Shows |
 |---------|-------|
 | `{"type":"focus","focus":"Task(\"Build\")"}` | The current source, from the first line containing the text. |
+| `{"type":"focus","line":42}` | The current source, from line 42, counted from 1. A line wins over the text. |
 | `{"type":"focus","source":"build/cake.cs","focus":"…"}` | Another file. A relative path is relative to the config's folder. |
 | `{"type":"reset"}` | The selected item's own source and focus. |
-
-The preview stays where the command leaves it, so a failed build stays on the step that failed, until you select an item.
-
-From C#, [Devlead.Rex.Client](https://www.nuget.org/packages/Devlead.Rex.Client) reads the address and connects, as in this Cake `TaskSetup`:
-
-```csharp
-#:package Devlead.Rex.Client@2026.12.7.9
-
-using System.Text.Json.Nodes;
-using Devlead.Rex.Client.Api;
-
-TaskSetup(context => RpPreview.Focus($"Task(\"{context.Task.Name}\")"));
-
-static class RpPreview
-{
-    private static StreamReader? reader;
-    private static StreamWriter? writer;
-
-    public static void Focus(string focus)
-    {
-        try
-        {
-            if (writer is null && RexEndpoint.TryParse(Environment.GetEnvironmentVariable("RP_SERVER"), out var endpoint))
-            {
-                var stream = new RexStreamConnector().ConnectAsync(endpoint, CancellationToken.None).AsTask().GetAwaiter().GetResult();
-                (reader, writer) = (new(stream), new(stream) { AutoFlush = true });
-                reader.ReadLine(); // hello
-            }
-
-            writer?.WriteLine(new JsonObject { ["type"] = "focus", ["focus"] = focus }.ToJsonString());
-            reader?.ReadLine(); // {"ok":true}
-        }
-        catch (Exception ex) when (ex is IOException or TimeoutException)
-        {
-            writer = null; // rp went away; the build carries on without it.
-        }
-    }
-}
-```
-
-The tour's [Follow the code](tour/rp/follow.cs) step does the same in a file-based app.
 
 ## Resume
 

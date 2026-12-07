@@ -1,4 +1,4 @@
-namespace Devlead.Rex.Presenter.Signals;
+namespace Devlead.Rex.Presenter.Client;
 
 /// <summary>
 /// The server's answer to each request: <c>{"ok":true}</c>, or <c>{"ok":false,"error":"…"}</c>.

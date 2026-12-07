@@ -56,13 +56,12 @@ public partial class PreviewServerTests
         // Given
         var (endpoint, received, server) = Start();
         await using var _ = server;
-        var client = new PreviewClient(new RexStreamConnector());
         using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(30));
 
         // When
         var together = await Task.WhenAll(Enumerable.Range(1, 5).Select(index
-            => client.SendAsync(endpoint, new PreviewRequest.Show(null, $"Line {index}"), timeout.Token)));
-        var after = await client.SendAsync(endpoint, new PreviewRequest.Reset(), timeout.Token);
+            => SendAsync(endpoint, new PreviewRequest.Show(null, $"Line {index}"), timeout.Token)));
+        var after = await SendAsync(endpoint, new PreviewRequest.Reset(), timeout.Token);
 
         // Then
         await Verify(new
@@ -98,6 +97,13 @@ public partial class PreviewServerTests
             WhileListening = whileListening,
             SocketExistsAfter = File.Exists(path),
         });
+    }
+
+    // A connection per request, as rp preview makes.
+    private static async Task<PreviewReply> SendAsync(RexEndpoint endpoint, PreviewRequest request, CancellationToken cancellationToken)
+    {
+        await using var client = await RpPreviewClient.ConnectAsync(endpoint, cancellationToken: cancellationToken);
+        return await client.SendAsync(request, cancellationToken);
     }
 
     private static (RexEndpoint Endpoint, ConcurrentQueue<PreviewRequest> Received, PreviewServer Server) Start()

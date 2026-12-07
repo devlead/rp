@@ -62,7 +62,7 @@ public sealed class DetailsCommand(
     {
         if (server is not null)
         {
-            Console.MarkupLine($"[grey]{PreviewServerAddress.Variable}={Markup.Escape(server)}[/]");
+            Console.MarkupLine($"[grey]{RpServer.Variable}={Markup.Escape(server)}[/]");
         }
     }
 }
