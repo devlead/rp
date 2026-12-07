@@ -1,0 +1,15 @@
+﻿{
+  Replies: [
+    {
+      Ok: false,
+      Error: There's no source to show: select an item with one, or send a source.
+    },
+    {
+      Ok: true
+    },
+    {
+      Ok: true
+    }
+  ],
+  Followed: {"type":"follow","source":"{Directory}/hello.cs","focus":"Hello","path":[]}
+}

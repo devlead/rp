@@ -16,6 +16,7 @@ public sealed partial class HostSession(
     ProgramStatusReporter programStatus,
     ProgramResumeReporter programResume,
     TimeProvider timeProvider,
+    IPreviewServerFactory previewServers,
     ILogger<HostSession> logger,
     HostSessionStart start)
 {
@@ -28,6 +29,15 @@ public sealed partial class HostSession(
     private ResumeState state = start.State;
     private CancellationTokenSource? session;
     private bool userEnded;
+
+    // Set once the panes are connected, for preview requests, which can come at any time.
+    private volatile PaneConnections? connections;
+
+    // The item the info pane shows, and the file a preview request switched it to, if one did.
+    private volatile PreviewView view = new(null, null);
+
+    // What rp adds to every command's environment: RP_SERVER, when the preview server listens.
+    private Dictionary<string, string> commandEnvironment = [];
 
     private PresenterConfig Config => start.Config;
 
@@ -44,6 +54,10 @@ public sealed partial class HostSession(
         session = cts;
         using var interrupt = interrupts.Register(OnInterrupt);
         await using var panes = new PaneConnections(transport, state.Pipe);
+        await using var preview = previewServers.Start(start.Id, AnswerPreviewAsync);
+        commandEnvironment = preview is { Endpoint: var endpoint }
+            ? new() { [PreviewServerAddress.Variable] = endpoint.ToString() }
+            : [];
         var failed = false;
 
         try
@@ -59,12 +73,14 @@ public sealed partial class HostSession(
 
             await panes.AcceptAsync(start.Resumed ? ResumeConnectTimeout : ConnectTimeout, cts.Token);
             await ResizePanesAsync(cts.Token);
+            connections = panes;
 
             console.Clear();
             await LabelMenuAsync(cts.Token);
 
             if (state.LastItem is { } lastPath && Config.Find(lastPath) is { } lastItem)
             {
+                view = new(lastItem, null);
                 await LabelPanesAsync(lastItem, cts.Token);
                 await panes.BroadcastAsync(new InfoMessage.Restored(lastItem.Path), cts.Token);
                 console.MarkupLine($"[grey]Resumed after a Rex restart. {Markup.Escape(lastItem.Title)} ran last.[/]");
@@ -123,6 +139,7 @@ public sealed partial class HostSession(
                 await CleanUpAsync();
             }
 
+            connections = null;
             session = null;
         }
     }

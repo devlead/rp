@@ -14,7 +14,7 @@ namespace Devlead.Rex.Presenter.Running;
 /// </remarks>
 public sealed class CommandRunner(TimeProvider timeProvider) : ICommandRunner
 {
-    public async Task<CommandResult> RunAsync(MenuItemConfig item, CancellationToken cancellationToken)
+    public async Task<CommandResult> RunAsync(MenuItemConfig item, IReadOnlyDictionary<string, string> environment, CancellationToken cancellationToken)
     {
         var startInfo = new ProcessStartInfo(ExecutableResolver.Resolve(item.Command!), item.Args)
         {
@@ -28,7 +28,7 @@ public sealed class CommandRunner(TimeProvider timeProvider) : ICommandRunner
             startInfo.KillOnParentExit = true;
         }
 
-        foreach (var (name, value) in item.Env)
+        foreach (var (name, value) in item.Env.Concat(environment))
         {
             startInfo.Environment[name] = value;
         }

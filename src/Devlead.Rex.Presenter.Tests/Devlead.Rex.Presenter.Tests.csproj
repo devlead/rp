@@ -20,6 +20,7 @@
     <Using Include="Devlead.Rex.Presenter.Rendering" />
     <Using Include="Devlead.Rex.Presenter.Resume" />
     <Using Include="Devlead.Rex.Presenter.Running" />
+    <Using Include="Devlead.Rex.Presenter.Signals" />
     <Using Include="Devlead.Rex.Presenter.Tests.Fixtures" />
     <Using Include="Microsoft.Extensions.DependencyInjection" />
     <Using Include="Microsoft.Extensions.DependencyInjection.Extensions" />

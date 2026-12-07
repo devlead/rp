@@ -1,6 +1,7 @@
 using Devlead.Rex.Client.Extensions;
 using Devlead.Rex.Presenter.Commands.Host;
 using Devlead.Rex.Presenter.Commands.Panes;
+using Devlead.Rex.Presenter.Commands.Preview;
 using Devlead.Rex.Presenter.Commands.Validate;
 using Devlead.Rex.Presenter.Extensions;
 
@@ -26,6 +27,22 @@ public partial class Program
             .AddCommand<ValidateCommand>("validate")
             .WithDescription("Checks a config and shows its menu, without Rex.")
             .WithExample(["validate", "--config", "rp.yaml"]);
+
+        appServiceConfig.AddBranch<PreviewSettings>("preview", preview =>
+        {
+            preview.Configurator.SetDescription("Moves the Info pane of the rp running this command, through RP_SERVER.");
+
+            preview
+                .AddCommand<PreviewFocusCommand>("focus")
+                .WithDescription("Shows the preview from the first line containing the text, optionally in another file.")
+                .WithExample(["preview", "focus", "Task(\"Build\")"])
+                .WithExample(["preview", "focus", "Main(", "--source", "src/Program.cs"]);
+
+            preview
+                .AddCommand<PreviewResetCommand>("reset")
+                .WithDescription("Goes back to the selected item's own source and focus.")
+                .WithExample(["preview", "reset"]);
+        });
 
         appServiceConfig
             .AddCommand<MenuCommand>(PaneRole.Menu.CommandName)

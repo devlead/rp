@@ -1,0 +1,8 @@
+﻿{
+  WhileListening: {
+    SocketExists: true,
+    SocketMode: UserWrite, UserRead,
+    DirectoryMode: UserExecute, UserWrite, UserRead
+  },
+  SocketExistsAfter: false
+}

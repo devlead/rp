@@ -31,6 +31,10 @@ public sealed class PaneConnections(IPaneTransport transport, string pipe) : IAs
             .Where((_, index) => (PaneRole)index != PaneRole.Menu)
             .Select(channel => channel.WriteAsync(message, cancellationToken)));
 
+    /// <summary>Tells one pane about an item.</summary>
+    public Task SendAsync(PaneRole role, InfoMessage message, CancellationToken cancellationToken)
+        => channels[(int)role].WriteAsync(message, cancellationToken);
+
     public async ValueTask DisposeAsync()
     {
         foreach (var channel in channels)

@@ -24,6 +24,7 @@ public sealed partial class HostSession
     {
         state = state with { LastItem = item.Path };
         resumeStore.Save(start.Id, state);
+        view = new(item, null);
         await LabelPanesAsync(item, cancellationToken);
 
         await panes.BroadcastAsync(new InfoMessage.Running(item.Path), cancellationToken);
@@ -37,7 +38,7 @@ public sealed partial class HostSession
             running = run;
             try
             {
-                result = await runner.RunAsync(item, run.Token);
+                result = await runner.RunAsync(item, commandEnvironment, run.Token);
             }
             finally
             {
@@ -85,6 +86,7 @@ public sealed partial class HostSession
 
     private async Task PreviewItemAsync(MenuItemConfig item, PaneConnections panes, CancellationToken cancellationToken)
     {
+        view = new(item, null);
         await LabelPanesAsync(item, cancellationToken);
         console.Clear();
         console.MarkupLine("[grey]Preview only, so nothing runs. The source is on the left.[/]");

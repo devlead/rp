@@ -46,6 +46,29 @@ public class PaneCommandTests
     }
 
     [Test]
+    public async Task Info_Follows_The_Running_Command_And_Stays_After_It()
+    {
+        // Given
+        using var tester = new CommandAppTester();
+        var ci = Path.Combine(tester.Fakes.Directory.Path, "ci.yml");
+
+        // When
+        var result = await RunPaneAsync(
+            tester,
+            PaneRole.Info,
+            new InfoMessage.Running([0]),
+            new InfoMessage.Follow([0], null, "Console.WriteLine"), // a line of the item's own source
+            new InfoMessage.Follow([0], ci, null), // another file, from the top
+            new InfoMessage.Follow([0], null, "push"), // a line of that file
+            new InfoMessage.Done([0], 1, 1500), // the view stays on the failed step
+            new InfoMessage.Follow([0], null, null), // back to the item's own
+            new InfoMessage.Running([1])); // a new item drops what was followed
+
+        // Then
+        await Verify(result);
+    }
+
+    [Test]
     public async Task Menu_Selects_Navigates_And_Quits()
     {
         // Given
