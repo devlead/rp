@@ -1,0 +1,106 @@
+# rp
+
+[![NuGet](https://img.shields.io/nuget/v/rp.svg)](https://www.nuget.org/packages/rp)
+
+rp, the Rex presenter, runs guided demos in [Rex](https://superlogical.com/). A YAML file lists the steps. rp builds a layout around its own pane: a menu of the steps, the source of the selected step, its command line, and the command's output. The layout comes back after Rex restarts.
+
+## Installation
+
+```
+dotnet tool install --global rp
+```
+
+Or run it without installing:
+
+```
+dnx rp
+```
+
+The package for your platform includes the .NET runtime, so Windows, Linux (glibc and musl) and macOS, on x64 and arm64, need nothing else installed. On other platforms rp falls back to a framework-dependent package that needs the .NET 11 runtime.
+
+## Usage
+
+This repository's own [rp.yaml](rp.yaml) is a tour, so cloning it and running `rp` at its root in a Rex terminal is a quick way to see rp in action:
+
+- **rp** walks through rp's own features: previews, focus lines, arguments, working directory and environment, live output and Ctrl+C, exit codes, nested menus and `validate`.
+- **Devlead.Rex.Client** shows the .NET client for Rex that rp is built on, one C# file per feature: panes, tabs and layouts, file copy, port forwarding, program status, events and the lower-level API. Each step cleans up after itself.
+- **Other** has scripts in other languages, which need pwsh, Python, Node and git.
+
+The tour's code is in [tour/](tour).
+
+For your own presentation, run rp in the folder with your `rp.yaml`:
+
+```
+rp
+```
+
+Or point it at a config somewhere else:
+
+```
+rp --config path/to/rp.yaml
+```
+
+rp opens these panes around the pane it runs in, which shows each step's output:
+
+| Pane    | Shows                                                    |
+|---------|----------------------------------------------------------|
+| Menu    | The steps. Pick one to run it or show its source.        |
+| Details | The selected step's title, description and status.       |
+| Info    | The step's source, highlighted, from its `focus` line.   |
+| Command | The command line being run.                              |
+
+`rp --rex-cli` talks to Rex through the `rex` CLI instead of its API.
+
+### Check a config
+
+`validate` loads a config, reports any errors, and shows the menu as a tree. It needs no Rex, so it also works in CI:
+
+```
+rp validate --config rp.yaml
+```
+
+## Config
+
+```yaml
+title: Cake SDK Tour
+items:
+  - title: Hello
+    description: The smallest Cake file.
+    source: tour/hello.cs          # shown in the Info pane
+    focus: Task("Default")         # the preview starts at the first line containing this
+    command: dotnet                # run without a shell
+    args: [tour/hello.cs]
+    workingDirectory: .            # optional
+    env:                           # optional, added to rp's own environment
+      DOTNET_NOLOGO: "1"
+
+  - title: Global settings
+    description: A preview only, nothing runs.
+    source: global.json
+
+  - title: More
+    description: Runs its command, if any, then shows the sub-items with a Back item.
+    items:
+      - title: Nested
+        command: git
+        args: [--no-pager, log, --oneline, -5]
+```
+
+- Every item needs a `title`, plus a `command`, sub-`items` or a `source` to preview.
+- Relative paths resolve against the config file's folder, and commands run from there unless `workingDirectory` says otherwise.
+
+## Resume
+
+rp tells Rex how to start it again, so after a Rex restart the panes come back with the same menu. A session saved before `dotnet tool update rp` can't come back, because the update removes the version it points at. Start rp again instead.
+
+## Building
+
+```
+dotnet cake.cs
+```
+
+Builds, tests and packs the tool, then installs the package for this machine and the framework-dependent `rp.any` package and runs `validate` with both. `dotnet cake.cs --target=AOT-Check` publishes rp with Native AOT and lists the trim and AOT warnings; see [docs/aot.md](docs/aot.md).
+
+## License
+
+MIT, see [LICENSE](LICENSE). The package icon isn't MIT licensed, see [icon/LICENSE.md](icon/LICENSE.md).

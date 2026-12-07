@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <TestingPlatformDotnetTestSupport>true</TestingPlatformDotnetTestSupport>
+    <UseMicrosoftTestingPlatformRunner>true</UseMicrosoftTestingPlatformRunner>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="Devlead.Rex.Client" />
+    <Using Include="Devlead.Rex.Client.Extensions" />
+    <Using Include="Devlead.Rex.Client.Terminal" />
+    <Using Include="Devlead.Rex.Client.Testing" />
+    <Using Include="Devlead.Rex.Presenter.Config" />
+    <Using Include="Devlead.Rex.Presenter.Extensions" />
+    <Using Include="Devlead.Rex.Presenter.Hosting" />
+    <Using Include="Devlead.Rex.Presenter.Ipc" />
+    <Using Include="Devlead.Rex.Presenter.Rendering" />
+    <Using Include="Devlead.Rex.Presenter.Resume" />
+    <Using Include="Devlead.Rex.Presenter.Running" />
+    <Using Include="Devlead.Rex.Presenter.Tests.Fixtures" />
+    <Using Include="Microsoft.Extensions.DependencyInjection" />
+    <Using Include="Microsoft.Extensions.DependencyInjection.Extensions" />
+    <Using Include="Microsoft.Extensions.Time.Testing" />
+    <Using Include="Spectre.Console" />
+    <Using Include="Spectre.Console.Testing" />
+    <Using Include="System.Text" />
+    <Using Include="System.Text.Json" />
+    <Using Include="TUnit" />
+    <Using Include="VerifyTests" />
+    <Using Include="VerifyTUnit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Devlead.Rex.Client.Testing" />
+    <PackageReference Include="Devlead.Testing.MockHttp" />
+    <PackageReference Include="Spectre.Console.Testing" />
+    <PackageReference Include="TUnit" />
+    <PackageReference Include="Verify.TUnit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Devlead.Rex.Presenter\Devlead.Rex.Presenter.csproj" />
+  </ItemGroup>
+
+</Project>

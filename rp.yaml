@@ -1,0 +1,199 @@
+# A tour of rp, and of Devlead.Rex.Client, the library rp is built on. Run rp in a Rex terminal in this folder.
+# The rp and Devlead.Rex.Client steps run C# file-based apps with only the .NET SDK, and clean up after themselves:
+# panes and tabs they open are closed again, and files only go to temp folders.
+# Each item: title, description, source (shown in the Info pane), focus (where the preview starts), command + args
+# (run without a shell), optional workingDirectory and env, and optional nested items. Relative paths resolve
+# against this file's folder.
+title: rp tour
+items:
+  - title: rp
+    description: >-
+      A tour of rp itself. Each step uses the config feature it describes; the first run of each step compiles it,
+      which takes a few seconds.
+    items:
+      - title: The config
+        description: >-
+          A preview only: select it and nothing runs. The Info pane shows rp.yaml, starting at this step, because of
+          its focus.
+        source: rp.yaml
+        focus: "- title: The config"
+
+      - title: Run a command
+        description: >-
+          Commands run without a shell, so each argument arrives exactly as written in args, spaces and all.
+        source: tour/rp/hello.cs
+        command: dotnet
+        args: [tour/rp/hello.cs, one arg, two]
+
+      - title: Focus a line
+        description: The preview starts at the first line containing focus, here the working directory line.
+        source: tour/rp/hello.cs
+        focus: Environment.CurrentDirectory
+        command: dotnet
+        args: [tour/rp/hello.cs]
+
+      - title: Working directory and environment
+        description: workingDirectory sets where the command runs, and env adds variables on top of rp's own.
+        source: rp.yaml
+        focus: "- title: Working directory and environment"
+        command: dotnet
+        args: [rp/hello.cs]
+        workingDirectory: tour
+        env:
+          TOUR_GREETING: Hello from rp.yaml
+          TOUR_STEP: Working directory and environment
+
+      - title: Live output and Ctrl+C
+        description: >-
+          Output shows as it comes. Press Ctrl+C in the Output pane to stop the command; Rex's status shows it stopped.
+        source: tour/rp/ticker.cs
+        focus: Console.CancelKeyPress
+        command: dotnet
+        args: [tour/rp/ticker.cs]
+
+      - title: Exit codes
+        description: A non-zero exit shows under the output, and as an error in Rex's status for this pane.
+        source: tour/rp/exit.cs
+        command: dotnet
+        args: [tour/rp/exit.cs, "3"]
+
+      - title: A command that can't start
+        description: There's no such command, so nothing runs; the Output pane says why, and Details marks it failed.
+        source: rp.yaml
+        focus: "- title: A command that can't start"
+        command: rp-tour-no-such-command
+
+      - title: Nested menus
+        description: >-
+          An item with a command and items runs its command, then opens its items, with a Back item to return.
+        source: rp.yaml
+        focus: "- title: Nested menus"
+        command: dotnet
+        args: [tour/rp/hello.cs, opening the nested menu]
+        items:
+          - title: First nested step
+            description: Runs like any other step.
+            command: dotnet
+            args: [tour/rp/hello.cs, first]
+          - title: Second nested step
+            description: Previews can nest too.
+            source: tour/rp/exit.cs
+
+      - title: Validate
+        description: >-
+          rp validate checks a config without Rex, and shows the menu. It needs rp on your PATH, as
+          dotnet tool install -g rp puts it; without it, this step shows the can't-start message.
+        source: rp.yaml
+        focus: "- title: Validate"
+        command: rp
+        args: [validate, --config, rp.yaml]
+
+      - title: Resume
+        description: >-
+          rp tells Rex how to start it again, so after a Rex restart its panes come back with the same menu.
+        source: README.md
+        focus: "## Resume"
+
+  - title: Devlead.Rex.Client
+    description: >-
+      A tour of the .NET client for Rex. Each step shows a C# file and runs it; the first run of each step compiles
+      it, which takes a few seconds.
+    items:
+      - title: Start here
+        description: Where this terminal is in Rex, and how the client talks to it.
+        source: tour/client/environment.cs
+        focus: RexEnvironment.FromProcess
+        command: dotnet
+        args: [tour/client/environment.cs]
+
+      - title: Panes
+        description: Opens a pane below this one, reads the layout back, relabels the pane, then closes it.
+        source: tour/client/split.cs
+        focus: rex.SplitAsync(
+        command: dotnet
+        args: [tour/client/split.cs]
+
+      - title: Tabs
+        description: >-
+          Opens a tab with a three-pane layout in one call, then labels, zooms, swaps and focuses its panes, and
+          closes it.
+        source: tour/client/window.cs
+        focus: new RexLayout.Split(
+        command: dotnet
+        args: [tour/client/window.cs]
+
+      - title: Files
+        description: Copies a folder through Rex and back, between temp folders on this machine, then removes them.
+        source: tour/client/copy.cs
+        focus: copier.CopyToAsync(
+        command: dotnet
+        args: [tour/client/copy.cs]
+
+      - title: Ports
+        description: Forwards a local port through Rex, as ssh -L does, to a loopback echo server, and sends a message.
+        source: tour/client/forward.cs
+        focus: RexForward.ParseLocal(
+        command: dotnet
+        args: [tour/client/forward.cs]
+
+      - title: Program status
+        description: Reports progress to Rex for ten seconds; watch this pane's status in Rex.
+        source: tour/client/status.cs
+        focus: status.Report(
+        command: dotnet
+        args: [tour/client/status.cs]
+
+      - title: Events
+        description: >-
+          Subscribes to Rex's events for ten seconds, and opens and closes a pane so there's something to see.
+        source: tour/client/events.cs
+        focus: api.Subscribe(
+        command: dotnet
+        args: [tour/client/events.cs]
+
+      - title: Lower level
+        description: Lists sessions and hosts with RexApiClient.CallAsync, for calls IRexClient doesn't wrap.
+        source: tour/client/api.cs
+        focus: api.CallAsync(
+        command: dotnet
+        args: [tour/client/api.cs]
+
+  - title: Other
+    description: Scripts in other languages. These need pwsh, Python, Node and git installed.
+    items:
+      - title: Git summary
+        description: Summarizes this repository, then offers more Git commands.
+        source: tour/other/git-summary.ps1
+        command: pwsh
+        args: [-NoProfile, -File, tour/other/git-summary.ps1]
+        items:
+          - title: Log
+            description: The 20 most recent commits, one line each.
+            command: git
+            args: [--no-pager, log, --oneline, --decorate, -20]
+          - title: Branches
+            description: Local and remote branches.
+            command: git
+            args: [--no-pager, branch, -a, -vv]
+          - title: Diff stat
+            description: Changed files and line counts in the working tree.
+            command: git
+            args: [--no-pager, diff, --stat]
+
+      - title: C# hello
+        description: A .NET file-based app showing runtime details.
+        source: tour/other/hello.cs
+        command: dotnet
+        args: [run, tour/other/hello.cs]
+
+      - title: Largest files
+        description: Python script listing the ten largest files.
+        source: tour/other/files.py
+        command: python
+        args: [tour/other/files.py]
+
+      - title: Node env
+        description: Node.js script printing the Rex environment variables.
+        source: tour/other/env.js
+        command: node
+        args: [tour/other/env.js]

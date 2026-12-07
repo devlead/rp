@@ -1,0 +1,67 @@
+﻿{
+  Title: Tour,
+  Items: [
+    {
+      Title: Hello,
+      Description: Says hello.,
+      Source: {Directory}/hello.cs,
+      Focus: Hello,
+      Command: dotnet,
+      Args: [
+        run,
+        hello.cs
+      ],
+      WorkingDirectory: {Directory},
+      Path: [
+        0
+      ],
+      HasCommand: true,
+      IsPreview: false,
+      CommandLine: dotnet run hello.cs
+    },
+    {
+      Title: CI,
+      Description: The build pipeline.,
+      Source: {Directory}/ci.yml,
+      WorkingDirectory: {Directory},
+      Path: [
+        1
+      ],
+      HasCommand: false,
+      IsPreview: true,
+      CommandLine: ""
+    },
+    {
+      Title: More,
+      WorkingDirectory: {Directory},
+      Items: [
+        {
+          Title: Nested,
+          Command: echo,
+          Args: [
+            nested,
+            with space
+          ],
+          WorkingDirectory: {Directory}/sub,
+          Env: {
+            GREETING: hi
+          },
+          Path: [
+            2,
+            0
+          ],
+          HasCommand: true,
+          IsPreview: false,
+          CommandLine: echo nested "with space"
+        }
+      ],
+      Path: [
+        2
+      ],
+      HasCommand: false,
+      IsPreview: false,
+      CommandLine: ""
+    }
+  ],
+  BaseDirectory: {Directory}
+}

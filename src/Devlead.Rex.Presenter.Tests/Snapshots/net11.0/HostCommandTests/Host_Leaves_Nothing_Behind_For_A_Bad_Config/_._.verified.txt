@@ -1,0 +1,18 @@
+﻿{
+  result: {
+    ExitCode: 1,
+    Output:
+Invalid config 
+{Directory}/bad.yaml:
+  The config has no items.
+
+  },
+  Blocks: [
+    {
+      BlockId: block:00000000-0000-0000-0000-000000000001,
+      WindowId: window:00000000-0000-0000-0000-000000000001,
+      Label: ,
+      Owned: false
+    }
+  ]
+}

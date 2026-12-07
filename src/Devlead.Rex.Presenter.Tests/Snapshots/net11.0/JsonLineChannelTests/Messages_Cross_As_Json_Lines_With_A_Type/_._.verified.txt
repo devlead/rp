@@ -1,0 +1,21 @@
+﻿{
+  Json:
+{"type":"select","path":[0]}
+{"type":"navigate","path":[2]}
+{"type":"quit"}
+{"type":"running","path":[0]}
+{"type":"done","exitCode":1,"durationMs":1500,"path":[0]}
+{"type":"failed","error":"Stopped with Ctrl\u002BC","path":[0]}
+{"type":"restored","path":[0]}
+{"type":"preview","path":[1]},
+  Received: [
+    {"type":"select","path":[0]},
+    {"type":"navigate","path":[2]},
+    {"type":"quit"},
+    {"type":"running","path":[0]},
+    {"type":"done","exitCode":1,"durationMs":1500,"path":[0]},
+    {"type":"failed","error":"Stopped with Ctrl\u002BC","path":[0]},
+    {"type":"restored","path":[0]},
+    {"type":"preview","path":[1]}
+  ]
+}

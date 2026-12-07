@@ -1,0 +1,27 @@
+﻿# Builds every Cake file in the tour, so
+  the first run during a demo doesn't
+  wait.
+foreach ($file in $files) {
+    Write-Host ("  ok    {0,-32}
+    {1,5:0.0}s" -f $name,
+    $watch.Elapsed.TotalSeconds)
+    $path =
+    'C:\source\repos\gh\devlead\
+    CakeSDKTour\artifacts\warmup'
+}
+Write-Host "All $($files.Count) Cake
+files are built."
+---
+# Builds every Cake file in the tour, so
+  the first run during a demo doesn't
+  wait.
+foreach ($file in $files) {
+    Write-Host ("  ok    {0,-32}
+    {1,5:0.0}s" -f $name,
+    $watch.Elapsed.TotalSeconds)
+… 3 more lines
+---
+… 2 lines above
+    Write-Host (" …
+… 3 more lines
+---

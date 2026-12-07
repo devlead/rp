@@ -1,0 +1,101 @@
+﻿{
+  result: {
+    ExitCode: 130,
+    Output:
+{Clear}
+Opening Rex panes through fake Rex…
+{Clear}
+Select an item in the menu on the right.
+
+  },
+  Reports: [
+    state=idle:msg=Pick an item in the menu,
+    state=clear
+  ],
+  Calls: [
+    {
+      Method: session.new_split,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","anchor_id":"block:00000000-0000-0000-0000-000000000001","direction":"horizontal","side":"before","ratio":0.3,"focus":false,"layout":{"block":{"flavor":"com.superlogical.terminal.shell","label":"Info","options":{"command":["{Self}","info","--resume","{SessionId}"],"shell":"none","cwd":"{Directory}"}}},"idempotency_key":"{key}"}
+    },
+    {
+      Method: session.disown_block,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_ids":["block:00000000-0000-0000-0000-000000000002"]}
+    },
+    {
+      Method: session.new_split,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","anchor_id":"block:00000000-0000-0000-0000-000000000001","direction":"horizontal","side":"after","ratio":0.71,"focus":true,"layout":{"block":{"flavor":"com.superlogical.terminal.shell","label":"Menu","options":{"command":["{Self}","menu","--resume","{SessionId}"],"shell":"none","cwd":"{Directory}"}}},"idempotency_key":"{key}"}
+    },
+    {
+      Method: session.disown_block,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_ids":["block:00000000-0000-0000-0000-000000000003"]}
+    },
+    {
+      Method: session.new_split,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","anchor_id":"block:00000000-0000-0000-0000-000000000001","direction":"vertical","side":"before","ratio":0.1,"focus":false,"layout":{"block":{"flavor":"com.superlogical.terminal.shell","label":"Command","options":{"command":["{Self}","status","--resume","{SessionId}"],"shell":"none","cwd":"{Directory}"}}},"idempotency_key":"{key}"}
+    },
+    {
+      Method: session.disown_block,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_ids":["block:00000000-0000-0000-0000-000000000004"]}
+    },
+    {
+      Method: session.new_split,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","anchor_id":"block:00000000-0000-0000-0000-000000000003","direction":"vertical","side":"after","ratio":0.75,"focus":false,"layout":{"block":{"flavor":"com.superlogical.terminal.shell","label":"Details","options":{"command":["{Self}","details","--resume","{SessionId}"],"shell":"none","cwd":"{Directory}"}}},"idempotency_key":"{key}"}
+    },
+    {
+      Method: session.disown_block,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_ids":["block:00000000-0000-0000-0000-000000000005"]}
+    },
+    {
+      Method: session.set_block_label,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000001","label":"Output"}
+    },
+    {
+      Method: session.resize_pane,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","direction":"horizontal","before_block_id":"block:00000000-0000-0000-0000-000000000002","after_block_id":"block:00000000-0000-0000-0000-000000000001","ratio":0.3}
+    },
+    {
+      Method: session.resize_pane,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","direction":"horizontal","before_block_id":"block:00000000-0000-0000-0000-000000000001","after_block_id":"block:00000000-0000-0000-0000-000000000003","ratio":0.7142857142857143}
+    },
+    {
+      Method: session.resize_pane,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","direction":"vertical","before_block_id":"block:00000000-0000-0000-0000-000000000004","after_block_id":"block:00000000-0000-0000-0000-000000000001","ratio":0.1}
+    },
+    {
+      Method: session.resize_pane,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","direction":"vertical","before_block_id":"block:00000000-0000-0000-0000-000000000003","after_block_id":"block:00000000-0000-0000-0000-000000000005","ratio":0.75}
+    },
+    {
+      Method: session.set_block_label,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000003","label":"Menu - Tour"}
+    },
+    {
+      Method: session.set_block_label,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000003","label":"Menu - Tour \u203A More"}
+    },
+    {
+      Method: block.close,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000002"}
+    },
+    {
+      Method: block.close,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000003"}
+    },
+    {
+      Method: block.close,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000004"}
+    },
+    {
+      Method: block.close,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000005"}
+    }
+  ],
+  Blocks: [
+    {
+      BlockId: block:00000000-0000-0000-0000-000000000001,
+      WindowId: window:00000000-0000-0000-0000-000000000001,
+      Label: Output,
+      Owned: false
+    }
+  ]
+}

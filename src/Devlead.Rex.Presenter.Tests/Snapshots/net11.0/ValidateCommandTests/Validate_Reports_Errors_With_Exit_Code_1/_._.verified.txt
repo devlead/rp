@@ -1,0 +1,9 @@
+﻿{
+  ExitCode: 1,
+  Output:
+Invalid config 
+{Directory}/bad.yaml:
+  Item 0: title is required.
+  Item 0: needs a command, items, or a source to preview.
+
+}

@@ -1,0 +1,6 @@
+﻿{
+  ExitCode: 1,
+  Output:
+REX_BLOCK isn't set. Run this app in a Rex terminal.
+
+}

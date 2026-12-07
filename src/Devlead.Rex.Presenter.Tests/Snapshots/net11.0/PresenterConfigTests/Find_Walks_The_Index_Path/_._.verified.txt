@@ -1,0 +1,9 @@
+﻿[
+  [0] => Hello,
+  [2, 0] => Nested,
+  [2] => More,
+  [3] => nothing,
+  [2, 5] => nothing,
+  [] => nothing,
+  [] => nothing
+]

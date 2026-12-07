@@ -1,0 +1,14 @@
+﻿{
+  loaded: {
+    ConfigPath: /work/rp.yaml,
+    Pipe: rp-abc,
+    RexCli: false,
+    MenuPath: [
+      2
+    ],
+    LastItem: [
+      2,
+      0
+    ]
+  }
+}

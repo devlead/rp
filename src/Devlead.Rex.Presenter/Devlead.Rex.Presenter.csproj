@@ -1,0 +1,60 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- Turns on the trim, single-file and AOT analyzers, ahead of a Native AOT build. -->
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+
+  <!--
+    A .NET tool: rp, framework-dependent for any platform with the .NET runtime, plus self-contained packages per RID
+    (rp.<rid>) that need no runtime. dotnet tool install picks the package for the machine, falling back to any.
+  -->
+  <PropertyGroup>
+    <PackageId>rp</PackageId>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>rp</ToolCommandName>
+    <!-- Restore needs every packed RID, any included, in RuntimeIdentifiers. -->
+    <RuntimeIdentifiers>win-x64;win-arm64;linux-x64;linux-arm64;linux-musl-x64;linux-musl-arm64;osx-x64;osx-arm64;any</RuntimeIdentifiers>
+    <!-- CI legs that don't publish pass PackHostRuntimeOnly=true to pack only their own platform and any. -->
+    <RuntimeIdentifiers Condition="'$(PackHostRuntimeOnly)' == 'true'">$(NETCoreSdkPortableRuntimeIdentifier);any</RuntimeIdentifiers>
+    <ToolPackageRuntimeIdentifiers>$(RuntimeIdentifiers)</ToolPackageRuntimeIdentifiers>
+    <!-- The SDK packs any framework-dependent; the other RIDs bundle the runtime. -->
+    <PublishSelfContained>true</PublishSelfContained>
+    <IsPackable>true</IsPackable>
+    <PackageDescription>Present guided demos in Rex: a YAML menu of commands, each with its source shown beside the output, in a Rex layout that survives restarts.</PackageDescription>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon/rp.png</PackageIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../../icon/LICENSE.md" Pack="true" PackagePath="icon" />
+    <None Include="../../icon/rp.png" Pack="true" PackagePath="icon" />
+    <None Include="../../README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Devlead.Rex.Presenter.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Devlead.Rex.Client" />
+    <Using Include="Devlead.Rex.Client.Terminal" />
+    <Using Include="Devlead.Rex.Presenter.Commands.Settings" />
+    <Using Include="Devlead.Rex.Presenter.Config" />
+    <Using Include="Devlead.Rex.Presenter.Ipc" />
+    <Using Include="Devlead.Rex.Presenter.Rendering" />
+    <Using Include="Devlead.Rex.Presenter.Resume" />
+    <Using Include="Devlead.Rex.Presenter.Running" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Devlead.Console" />
+    <PackageReference Include="Devlead.Rex.Client" />
+    <PackageReference Include="TextMateSharp" />
+    <PackageReference Include="TextMateSharp.Grammars" />
+    <PackageReference Include="Vecc.YamlDotNet.Analyzers.StaticGenerator" />
+    <PackageReference Include="YamlDotNet" />
+  </ItemGroup>
+
+</Project>

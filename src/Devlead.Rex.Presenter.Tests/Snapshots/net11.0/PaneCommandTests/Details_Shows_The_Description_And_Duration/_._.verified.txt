@@ -1,0 +1,10 @@
+﻿{
+  Output:
+Waiting for the host…
+{Clear}
+Select an item in the menu.
+{Clear}
+Says hello.
+✔ 0 · 1500 ms
+
+}

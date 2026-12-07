@@ -1,0 +1,84 @@
+﻿{
+  result: {
+    Output:
+{Clear}
+Resuming Rex panes through fake Rex…
+{Clear}
+Resumed after a Rex restart. Hello ran last.
+Select an item in the menu on the right.
+
+  },
+  Info: [
+    {"type":"restored","path":[0]}
+  ],
+  Reports: [
+    state=idle:msg=Pick an item in the menu,
+    state=clear
+  ],
+  Calls: [
+    {
+      Method: session.view,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001"}
+    },
+    {
+      Method: session.set_block_label,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000001","label":"Output"}
+    },
+    {
+      Method: session.resize_pane,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","direction":"horizontal","before_block_id":"block:00000000-0000-0000-0000-000000000003","after_block_id":"block:00000000-0000-0000-0000-000000000001","ratio":0.3}
+    },
+    {
+      Method: session.resize_pane,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","direction":"horizontal","before_block_id":"block:00000000-0000-0000-0000-000000000001","after_block_id":"block:00000000-0000-0000-0000-000000000004","ratio":0.7142857142857143}
+    },
+    {
+      Method: session.resize_pane,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","direction":"vertical","before_block_id":"block:00000000-0000-0000-0000-000000000002","after_block_id":"block:00000000-0000-0000-0000-000000000001","ratio":0.1}
+    },
+    {
+      Method: session.resize_pane,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","direction":"vertical","before_block_id":"block:00000000-0000-0000-0000-000000000004","after_block_id":"block:00000000-0000-0000-0000-000000000005","ratio":0.75}
+    },
+    {
+      Method: session.set_block_label,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000004","label":"Menu - Tour \u203A More"}
+    },
+    {
+      Method: session.set_block_label,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000001","label":"Output - Hello"}
+    },
+    {
+      Method: session.set_block_label,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000003","label":"Info - hello.cs"}
+    },
+    {
+      Method: session.set_block_label,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000005","label":"Details - Hello"}
+    },
+    {
+      Method: block.close,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000002"}
+    },
+    {
+      Method: block.close,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000003"}
+    },
+    {
+      Method: block.close,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000004"}
+    },
+    {
+      Method: block.close,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000005"}
+    }
+  ],
+  Blocks: [
+    {
+      BlockId: block:00000000-0000-0000-0000-000000000001,
+      WindowId: window:00000000-0000-0000-0000-000000000001,
+      Label: Output - Hello,
+      Owned: false
+    }
+  ]
+}

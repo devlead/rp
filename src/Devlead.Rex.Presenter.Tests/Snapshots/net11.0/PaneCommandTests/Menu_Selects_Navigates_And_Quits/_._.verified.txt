@@ -1,0 +1,9 @@
+﻿{
+  Messages: [
+    {"type":"select","path":[0]},
+    {"type":"navigate","path":[2]},
+    {"type":"select","path":[2,0]},
+    {"type":"navigate","path":[]},
+    {"type":"quit"}
+  ]
+}

@@ -1,0 +1,10 @@
+﻿[
+  Running {"type":"running","path":[0]} => [yellow]▶ running[/],
+  Done {"type":"done","exitCode":0,"durationMs":1500,"path":[0]} => [green]✔ 0[/],
+  Done {"type":"done","exitCode":1,"durationMs":1500,"path":[0]} => [red]✖ 1[/],
+  Done {"type":"done","exitCode":-1073741510,"durationMs":1500,"path":[0]} => [red]✖ Ctrl+C[/],
+  Done {"type":"done","exitCode":130,"durationMs":1500,"path":[0]} => [red]✖ Ctrl+C[/],
+  Failed {"type":"failed","error":"Stopped with Ctrl\u002BC","path":[0]} => [red]✖ failed[/],
+  Restored {"type":"restored","path":[0]} => [grey]↻ restored[/],
+  Preview {"type":"preview","path":[0]} => [grey]◇ preview[/]
+]

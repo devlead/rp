@@ -1,0 +1,5 @@
+﻿{
+  Type: ArgumentException,
+  Message: '../secrets' isn't a valid session id.,
+  ParamName: id
+}

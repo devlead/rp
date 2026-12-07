@@ -1,0 +1,7 @@
+﻿// A file-based app.
+using System;
+
+Console.WriteLine("Hello Cake");
+---
+… 3 lines above
+Console.WriteLine(…

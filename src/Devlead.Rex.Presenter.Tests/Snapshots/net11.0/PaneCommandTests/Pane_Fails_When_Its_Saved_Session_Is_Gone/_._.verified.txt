@@ -1,0 +1,6 @@
+﻿{
+  ExitCode: 1,
+  Output:
+The saved presenter session gone is gone.
+
+}

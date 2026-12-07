@@ -1,0 +1,5 @@
+﻿[
+  averyver,
+  yverylon,
+  gword
+]

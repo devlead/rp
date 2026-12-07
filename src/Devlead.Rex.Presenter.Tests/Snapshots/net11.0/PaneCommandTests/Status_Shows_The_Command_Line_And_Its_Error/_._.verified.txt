@@ -1,0 +1,10 @@
+﻿{
+  Output:
+Waiting for the host…
+{Clear}
+No command run yet.
+{Clear}
+▶ running  echo nested "with space"{Clear}
+✖ failed  echo nested "with space"
+Stopped with Ctrl+C
+}

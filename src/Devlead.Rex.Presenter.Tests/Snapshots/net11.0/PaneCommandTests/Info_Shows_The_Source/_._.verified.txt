@@ -1,0 +1,9 @@
+﻿{
+  Output:
+Waiting for the host…
+{Clear}
+Select an item in the menu.
+{Clear}
+… 3 lines above
+Console.WriteLine("Hello Cake");
+}
