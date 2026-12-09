@@ -1,5 +1,5 @@
 #:package Devlead.Rex.Client@2026.12.7.9
-#:package Microsoft.Extensions.DependencyInjection@11.0.0
+#:package Microsoft.Extensions.DependencyInjection@11.0.1
 
 // Program status: tell Rex what this program is doing, with progress. Rex shows it on the pane and its tab.
 
