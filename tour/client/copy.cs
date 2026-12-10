@@ -1,5 +1,5 @@
 #:package Devlead.Rex.Client@2026.12.7.9
-#:package Microsoft.Extensions.DependencyInjection@11.0.0
+#:package Microsoft.Extensions.DependencyInjection@11.0.1
 
 // Files: copy a folder through Rex and back again. Here both ends are temp folders on this machine; give a host to
 // copy to another machine Rex knows.
