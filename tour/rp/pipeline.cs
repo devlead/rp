@@ -1,4 +1,5 @@
 #:sdk Cake.Sdk@7.0.0
+#:package Microsoft.Bcl.Cryptography@11.0.1
 #:project ../../src/Devlead.Rex.Presenter.Cake/Devlead.Rex.Presenter.Cake.csproj
 
 // A Cake build that rp follows with no code: rp.Cake's module tells rp about Setup, each task as it starts, and

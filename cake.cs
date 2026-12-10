@@ -1,5 +1,6 @@
 #!/usr/bin/env dotnet
 #:sdk Cake.Sdk@7.0.0
+#:package Microsoft.Bcl.Cryptography@11.0.1
 #:property IncludeAdditionalFiles=./build/*.cs
 
 /*****************************
@@ -288,6 +289,7 @@ Task("NuGet-Login")
                 cakeScript.FullPath,
                 $$"""
                 #:sdk Cake.Sdk@7.0.0
+                #:package Microsoft.Bcl.Cryptography@11.0.1
                 #:package rp.Cake@{{data.Version}}
 
                 Task("Default")
