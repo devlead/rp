@@ -6,7 +6,7 @@
     <Verify_SponsorshipExemptionUntil>$([System.DateTime]::UtcNow.AddMonths(6).ToString('yyyy-MM'))</Verify_SponsorshipExemptionUntil>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="Cake.Core" Version="7.0.0" />
+    <PackageVersion Include="Cake.Core" Version="7.1.0" />
     <PackageVersion Include="Devlead.Console" Version="2026.12.9.1106" />
     <PackageVersion Include="Devlead.Rex.Client" Version="2026.12.10.27" />
     <PackageVersion Include="Devlead.Rex.Client.Testing" Version="2026.12.10.27" />
