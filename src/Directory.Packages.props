@@ -15,7 +15,7 @@
     <PackageVersion Include="Spectre.Console.Testing" Version="0.57.2" />
     <PackageVersion Include="TextMateSharp" Version="3.0.1" />
     <PackageVersion Include="TextMateSharp.Grammars" Version="3.0.1" />
-    <PackageVersion Include="TUnit" Version="1.91.1" />
+    <PackageVersion Include="TUnit" Version="1.91.2" />
     <PackageVersion Include="Verify.TUnit" Version="33.9.0" />
     <PackageVersion Include="Vecc.YamlDotNet.Analyzers.StaticGenerator" Version="18.1.1" />
     <PackageVersion Include="YamlDotNet" Version="18.1.1" />
