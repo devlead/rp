@@ -6,17 +6,17 @@
     <Verify_SponsorshipExemptionUntil>$([System.DateTime]::UtcNow.AddMonths(6).ToString('yyyy-MM'))</Verify_SponsorshipExemptionUntil>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="Cake.Core" Version="7.0.0" />
+    <PackageVersion Include="Cake.Core" Version="7.1.0" />
     <PackageVersion Include="Devlead.Console" Version="2026.12.9.1106" />
-    <PackageVersion Include="Devlead.Rex.Client" Version="2026.12.10.27" />
-    <PackageVersion Include="Devlead.Rex.Client.Testing" Version="2026.12.10.27" />
+    <PackageVersion Include="Devlead.Rex.Client" Version="2026.12.14.43" />
+    <PackageVersion Include="Devlead.Rex.Client.Testing" Version="2026.12.14.43" />
     <PackageVersion Include="Devlead.Testing.MockHttp" Version="2026.12.9.1167" />
     <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
     <PackageVersion Include="Spectre.Console.Testing" Version="0.57.2" />
     <PackageVersion Include="TextMateSharp" Version="3.0.1" />
     <PackageVersion Include="TextMateSharp.Grammars" Version="3.0.1" />
-    <PackageVersion Include="TUnit" Version="1.90.6" />
-    <PackageVersion Include="Verify.TUnit" Version="33.9.0" />
+    <PackageVersion Include="TUnit" Version="1.95.1" />
+    <PackageVersion Include="Verify.TUnit" Version="33.9.3" />
     <PackageVersion Include="Vecc.YamlDotNet.Analyzers.StaticGenerator" Version="18.1.1" />
     <PackageVersion Include="YamlDotNet" Version="18.1.1" />
   </ItemGroup>

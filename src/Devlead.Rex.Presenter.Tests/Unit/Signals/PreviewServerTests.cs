@@ -73,7 +73,7 @@ public partial class PreviewServerTests
     }
 
     [Test]
-    [RunOn(OS.Linux | OS.MacOs)]
+    [RunOn(OS.Linux | OS.MacOS)]
     [System.Runtime.Versioning.UnsupportedOSPlatform("windows")]
     public async Task Server_Keeps_Its_Socket_Private_And_Removes_It_On_Dispose()
     {
