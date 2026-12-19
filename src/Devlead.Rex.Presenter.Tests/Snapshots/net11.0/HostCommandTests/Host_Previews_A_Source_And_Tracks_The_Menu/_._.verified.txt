@@ -111,7 +111,8 @@ Preview only, so nothing runs. The source is on the left.
       BlockId: block:00000000-0000-0000-0000-000000000001,
       WindowId: window:00000000-0000-0000-0000-000000000001,
       Label: Output - CI,
-      Owned: false
+      Owned: false,
+      Flavor: com.superlogical.terminal.shell
     }
   ]
 }

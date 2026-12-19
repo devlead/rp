@@ -78,7 +78,8 @@ Select an item in the menu on the right.
       BlockId: block:00000000-0000-0000-0000-000000000001,
       WindowId: window:00000000-0000-0000-0000-000000000001,
       Label: Output - Hello,
-      Owned: false
+      Owned: false,
+      Flavor: com.superlogical.terminal.shell
     }
   ]
 }
