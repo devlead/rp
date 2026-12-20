@@ -1,4 +1,4 @@
-#:package Devlead.Rex.Client@2026.12.14.43
+#:package Devlead.Rex.Client@2026.12.19.61
 #:package Microsoft.Extensions.DependencyInjection@11.0.1
 
 // Panes: open one beside this pane, read the layout back, relabel it, then close it again.
