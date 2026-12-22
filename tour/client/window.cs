@@ -1,5 +1,5 @@
-#:package Devlead.Rex.Client@2026.12.19.61
-#:package Microsoft.Extensions.DependencyInjection@11.0.1
+#:package Devlead.Rex.Client
+#:package Microsoft.Extensions.DependencyInjection
 
 // Tabs: open a whole layout in one call, then label, zoom, swap and focus its panes, and close it.
 

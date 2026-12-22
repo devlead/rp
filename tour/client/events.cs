@@ -1,5 +1,5 @@
-#:package Devlead.Rex.Client@2026.12.19.61
-#:package Microsoft.Extensions.DependencyInjection@11.0.1
+#:package Devlead.Rex.Client
+#:package Microsoft.Extensions.DependencyInjection
 
 // Events: subscribe to what happens in Rex, then open and close a pane so there's something to see.
 

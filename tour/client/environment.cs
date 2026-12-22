@@ -1,5 +1,5 @@
-#:package Devlead.Rex.Client@2026.12.19.61
-#:package Microsoft.Extensions.DependencyInjection@11.0.1
+#:package Devlead.Rex.Client
+#:package Microsoft.Extensions.DependencyInjection
 
 // Start here: where this terminal is in Rex, and how the client talks to it.
 
