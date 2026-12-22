@@ -1,5 +1,5 @@
-#:package Devlead.Rex.Client@2026.12.19.61
-#:package Microsoft.Extensions.DependencyInjection@11.0.1
+#:package Devlead.Rex.Client
+#:package Microsoft.Extensions.DependencyInjection
 
 // Ports: forward a local port through Rex, as ssh -L does, to a small echo server, and send a message through it.
 // Everything stays on loopback; give a host to reach a port on another machine Rex knows.

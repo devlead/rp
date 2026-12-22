@@ -1,5 +1,5 @@
-#:package Devlead.Rex.Client@2026.12.19.61
-#:package Microsoft.Extensions.DependencyInjection@11.0.1
+#:package Devlead.Rex.Client
+#:package Microsoft.Extensions.DependencyInjection
 
 // Lower level: any Rex API call through RexApiClient.CallAsync, for what IRexClient doesn't wrap. Read-only here.
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env dotnet
-#:sdk Cake.Sdk@7.1.0
-#:package Microsoft.Bcl.Cryptography@11.0.1
+#:sdk Cake.Sdk
+#:package Microsoft.Bcl.Cryptography
 #:property IncludeAdditionalFiles=./build/*.cs
 
 /*****************************
@@ -250,22 +250,11 @@ Task("NuGet-Login")
             var dll = context.GetFiles($"{data.IntegrationTestAnyToolPath.FullPath}/tools/*/any/Devlead.Rex.Presenter.dll").Single();
             RunTool(context, "dotnet", [dll.FullPath], data);
 
-            // The tour in rp.yaml: its C# files must build, and use the client version rp itself is built with.
-            var packages = System.IO.File.ReadAllText(data.ProjectRoot.CombineWithFilePath("Directory.Packages.props").FullPath);
-            var clientVersion = System.Text.RegularExpressions.Regex
-                .Match(packages, "<PackageVersion Include=\"Devlead.Rex.Client\" Version=\"([^\"]+)\"")
-                .Groups[1].Value;
+            // The tour in rp.yaml: its C# files must build. Their package versions come from the root
+            // Directory.Packages.props, so they use the client version rp itself is built with; a version
+            // in a #:package line fails the build (NU1008).
             foreach (var tourFile in context.GetFiles($"{data.TourPath.FullPath}/{{rp,client}}/*.cs"))
             {
-                foreach (System.Text.RegularExpressions.Match package in System.Text.RegularExpressions.Regex.Matches(
-                    System.IO.File.ReadAllText(tourFile.FullPath), @"^#:package Devlead\.Rex\.Client@(\S+)", System.Text.RegularExpressions.RegexOptions.Multiline))
-                {
-                    if (package.Groups[1].Value != clientVersion)
-                    {
-                        throw new CakeException($"{tourFile.GetFilename()} uses Devlead.Rex.Client {package.Groups[1].Value}, rp uses {clientVersion}.");
-                    }
-                }
-
                 context.Information("dotnet build {0}", data.RepositoryRoot.GetRelativePath(tourFile));
                 Run(context, "dotnet", ProcessArgumentBuilder.FromStrings(["build", tourFile.FullPath, "-p:TreatWarningsAsErrors=true"]));
             }
@@ -285,6 +274,10 @@ Task("NuGet-Login")
                   </packageSources>
                 </configuration>
                 """);
+            // Outside the repository's central package management, as a consumer's script would be.
+            System.IO.File.WriteAllText(
+                data.IntegrationTestCakePath.CombineWithFilePath("Directory.Packages.props").FullPath,
+                "<Project />");
             var cakeScript = data.IntegrationTestCakePath.CombineWithFilePath("build.cs");
             System.IO.File.WriteAllText(
                 cakeScript.FullPath,
