@@ -1,4 +1,4 @@
-#:sdk Cake.Sdk@7.1.0
+#:sdk Cake.Sdk
 #:package Microsoft.Bcl.Cryptography
 #:project ../../src/Devlead.Rex.Presenter.Cake/Devlead.Rex.Presenter.Cake.csproj
 

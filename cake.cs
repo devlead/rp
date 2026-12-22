@@ -1,5 +1,5 @@
 #!/usr/bin/env dotnet
-#:sdk Cake.Sdk@7.1.0
+#:sdk Cake.Sdk
 #:package Microsoft.Bcl.Cryptography
 #:property IncludeAdditionalFiles=./build/*.cs
 
