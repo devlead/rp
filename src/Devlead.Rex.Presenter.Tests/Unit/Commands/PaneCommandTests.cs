@@ -46,6 +46,65 @@ public class PaneCommandTests
     }
 
     [Test]
+    public async Task Info_Says_Where_Rex_Shows_The_Source()
+    {
+        // Given
+        using var tester = new CommandAppTester();
+        tester.Fakes.Directory.WriteViewTour();
+
+        // When
+        var result = await RunPaneAsync(
+            tester,
+            PaneRole.Info,
+            async () => await WaitForOutputAsync(tester.Fakes, "file browser"),
+            new InfoMessage.Preview([0]), // a picture, in the file viewer
+            new InfoMessage.Preview([2])); // a folder, in the file browser
+
+        // Then
+        await Verify(result);
+    }
+
+    [Test]
+    public async Task Info_Shows_A_Followed_Line_Of_A_Source_Rex_Shows()
+    {
+        // Given
+        using var tester = new CommandAppTester();
+        tester.Fakes.Directory.WriteViewTour();
+
+        // When
+        var result = await RunPaneAsync(
+            tester,
+            PaneRole.Info,
+            async () => await WaitForOutputAsync(tester.Fakes, "rp,1"),
+            new InfoMessage.Running([5]), // a CSV file, in the file viewer
+            new InfoMessage.Follow([5], null, "rp")); // a line of it, which rp shows itself
+
+        // Then
+        await Verify(result);
+    }
+
+    [Test]
+    public async Task Info_Shows_What_It_Can_When_Rex_Cant()
+    {
+        // Given
+        using var tester = new CommandAppTester();
+        tester.Fakes.Directory.WriteViewTour();
+
+        // When
+        var result = await RunPaneAsync(
+            tester,
+            PaneRole.Info,
+            async () => await WaitForOutputAsync(tester.Fakes, "rp,1"),
+            new InfoMessage.Preview([0]),
+            new InfoMessage.Unavailable([0], "Showing this needs Rex's file viewer, which this Rex doesn't have."), // a picture: the reason
+            new InfoMessage.Preview([1]),
+            new InfoMessage.Unavailable([1], "Showing this needs Rex's file viewer, which this Rex doesn't have.")); // a table: the text
+
+        // Then
+        await Verify(result);
+    }
+
+    [Test]
     public async Task Info_Follows_The_Running_Command_And_Stays_After_It()
     {
         // Given

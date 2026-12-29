@@ -28,6 +28,7 @@ public sealed partial class HostSession
         await LabelPanesAsync(item, cancellationToken);
 
         await panes.BroadcastAsync(new InfoMessage.Running(item.Path), cancellationToken);
+        await ShowContentAsync(item, panes, cancellationToken);
         programStatus.Report(ProgramState.Working, $"Running {item.Title}");
         console.Clear();
 
@@ -91,6 +92,7 @@ public sealed partial class HostSession
         console.Clear();
         console.MarkupLine("[grey]Preview only, so nothing runs. The source is on the left.[/]");
         await panes.BroadcastAsync(new InfoMessage.Preview(item.Path), cancellationToken);
+        await ShowContentAsync(item, panes, cancellationToken);
     }
 
     private void OnInterrupt()

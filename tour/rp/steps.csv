@@ -1,0 +1,6 @@
+step,shows,with
+The config,rp.yaml,rp's preview
+A picture,icon/rp.png,Rex's file viewer
+A table,tour/rp/steps.csv,Rex's file viewer
+A folder,tour,Rex's file browser
+Pick the view,tour/rp/hello.cs,Rex's file viewer in hex

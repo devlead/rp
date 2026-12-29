@@ -1,0 +1,15 @@
+﻿{
+  Output:
+Waiting for the host…
+{Clear}
+Select an item in the menu.
+{Clear}
+Shown above in Rex's file viewer.
+{Clear}
+Showing this needs Rex's file viewer, which this Rex doesn't have.
+{Clear}
+Shown above in Rex's file viewer.
+{Clear}
+name,size
+rp,1
+}

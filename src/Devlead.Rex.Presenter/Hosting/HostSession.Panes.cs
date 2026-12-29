@@ -11,6 +11,13 @@ public sealed partial class HostSession
     private async Task<PaneLayout?> AdoptPanesAsync(CancellationToken cancellationToken)
     {
         var blocks = await rex.GetWindowBlocksAsync(start.HostBlock, cancellationToken);
+
+        // A view Rex restored shows what was selected before the restart. The restored item opens its own.
+        foreach (var block in blocks.Where(block => block.BlockId != start.HostBlock && PaneLabels.IsPane(block.Label, PaneLabels.View)))
+        {
+            await rex.CloseBlockAsync(block.BlockId, cancellationToken);
+        }
+
         var found = blocks
             .Where(block => block.BlockId != start.HostBlock && SidePaneLabels.Any(label => PaneLabels.IsPane(block.Label, label)))
             .ToList();

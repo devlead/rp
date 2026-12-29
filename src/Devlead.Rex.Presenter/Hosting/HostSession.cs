@@ -83,6 +83,7 @@ public sealed partial class HostSession(
                 view = new(lastItem, null);
                 await LabelPanesAsync(lastItem, cts.Token);
                 await panes.BroadcastAsync(new InfoMessage.Restored(lastItem.Path), cts.Token);
+                await ShowContentAsync(lastItem, panes, cts.Token);
                 console.MarkupLine($"[grey]Resumed after a Rex restart. {Markup.Escape(lastItem.Title)} ran last.[/]");
             }
 
@@ -153,6 +154,8 @@ public sealed partial class HostSession(
         {
             programStatus.Clear();
         }
+
+        await CloseContentAsync(CancellationToken.None);
 
         foreach (var block in sideBlocks)
         {
