@@ -56,6 +56,51 @@ public sealed class TestDirectory : IDisposable
 
     public string ResumePath => System.IO.Path.Combine(Path, "resume");
 
+    /// <summary>
+    /// Replaces the tour with one whose sources Rex shows: a picture, a table, folders and a binary file, beside code.
+    /// </summary>
+    public void WriteViewTour()
+    {
+        File.WriteAllText(ConfigPath, """
+            title: Views
+            items:
+              - title: Picture
+                source: picture.png
+              - title: Table
+                source: data.csv
+                view: table
+              - title: Docs
+                source: docs
+              - title: More docs
+                source: more
+              - title: Code
+                command: dotnet
+                args: [run, hello.cs]
+                source: hello.cs
+              - title: Data
+                source: data.csv
+              - title: Data as source
+                source: data.csv
+                view: source
+              - title: Blob
+                source: blob
+              - title: Code as hex
+                source: hello.cs
+                view: hex
+              - title: Docs listing
+                source: docs
+                view: folder
+            """);
+
+        // A PNG's signature and the start of its header, NUL bytes included.
+        File.WriteAllBytes(System.IO.Path.Combine(Path, "picture.png"), [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0, 0, 0, 0x0D]);
+        File.WriteAllBytes(System.IO.Path.Combine(Path, "blob"), [1, 2, 0, 3]);
+        Write("data.csv", "name,size\nrp,1\n");
+        Directory.CreateDirectory(System.IO.Path.Combine(Path, "docs"));
+        Write(System.IO.Path.Combine("docs", "readme.md"), "# Docs\n");
+        Directory.CreateDirectory(System.IO.Path.Combine(Path, "more"));
+    }
+
     public string Write(string name, string content)
     {
         var path = System.IO.Path.Combine(Path, name);

@@ -15,6 +15,7 @@ public static class StatusFormatter
             InfoMessage.Restored => "[grey]↻ restored[/]",
             InfoMessage.Preview => "[grey]◇ preview[/]",
             InfoMessage.Follow => "[grey]◇ following[/]",
+            InfoMessage.Unavailable => "[grey]◇ preview[/]",
         };
 
     /// <summary>

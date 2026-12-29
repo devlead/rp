@@ -1,0 +1,21 @@
+﻿{
+  Replies: [
+    {
+      Ok: true
+    },
+    {
+      Ok: true
+    },
+    {
+      Ok: false,
+      Error: Picture's source is shown by Rex, not rp. Send a source to show.
+    }
+  ],
+  AfterReset: [
+    View - docs (file browser)
+  ],
+  Info: [
+    {"type":"follow","source":"{Directory}/hello.cs","focus":"Hello","path":[2]},
+    {"type":"follow","source":null,"focus":null,"path":[2]}
+  ]
+}

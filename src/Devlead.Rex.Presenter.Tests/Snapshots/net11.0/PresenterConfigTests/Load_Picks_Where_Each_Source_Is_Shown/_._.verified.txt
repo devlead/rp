@@ -1,0 +1,12 @@
+﻿[
+  Picture: Viewer -, can preview False,
+  Table: Viewer table, can preview True,
+  Docs: Browser -, can preview False,
+  More docs: Browser -, can preview False,
+  Code: Preview -, can preview True,
+  Data: Viewer -, can preview True,
+  Data as source: Preview -, can preview True,
+  Blob: Viewer -, can preview False,
+  Code as hex: Viewer hex, can preview True,
+  Docs listing: Viewer folder, can preview False
+]

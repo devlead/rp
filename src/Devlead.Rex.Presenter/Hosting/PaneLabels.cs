@@ -12,6 +12,9 @@ public static class PaneLabels
     public const string Menu = "Menu";
     public const string Output = "Output";
 
+    /// <summary>Rex's file viewer or file browser, above the info pane, for a source rp can't preview itself.</summary>
+    public const string View = "View";
+
     private const string Separator = " - ";
     private const string MenuSeparator = " › ";
 

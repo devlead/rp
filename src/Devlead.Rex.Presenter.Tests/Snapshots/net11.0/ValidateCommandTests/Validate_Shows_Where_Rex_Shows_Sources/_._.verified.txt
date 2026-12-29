@@ -1,0 +1,16 @@
+﻿{
+  Output:
+Views
+├── Picture picture.png in Rex's file viewer
+├── Table data.csv in Rex's file viewer, table view
+├── Docs docs in Rex's file browser
+├── More docs more in Rex's file browser
+├── Code dotnet run hello.cs
+├── Data data.csv in Rex's file viewer
+├── Data as source preview data.csv
+├── Blob blob in Rex's file viewer
+├── Code as hex hello.cs in Rex's file viewer, hex view
+└── Docs listing docs in Rex's file viewer, folder view
+Views is valid.
+
+}

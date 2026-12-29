@@ -35,6 +35,46 @@ public class PresenterConfigTests
     }
 
     [Test]
+    public async Task Load_Picks_Where_Each_Source_Is_Shown()
+    {
+        // Given
+        using var directory = new TestDirectory();
+        directory.WriteViewTour();
+
+        // When
+        var config = PresenterConfig.Load(directory.ConfigPath);
+
+        // Then
+        await Verify(config.Items.Select(item => $"{item.Title}: {item.Display} {item.ViewerView ?? "-"}, can preview {item.CanPreview}"));
+    }
+
+    [Test]
+    public async Task Load_Reports_Views_It_Cant_Use()
+    {
+        // Given
+        using var directory = new TestDirectory();
+        directory.WriteViewTour();
+        var path = directory.Write("bad-views.yaml", """
+            items:
+              - title: Unknown view
+                source: data.csv
+                view: spreadsheet
+              - title: Folder as source
+                source: docs
+                view: source
+              - title: View without a source
+                command: echo
+                view: table
+            """);
+
+        // When
+        void Load() => PresenterConfig.Load(path);
+
+        // Then
+        await Throws(Load).IgnoreStackTrace();
+    }
+
+    [Test]
     public async Task Find_Walks_The_Index_Path()
     {
         // Given

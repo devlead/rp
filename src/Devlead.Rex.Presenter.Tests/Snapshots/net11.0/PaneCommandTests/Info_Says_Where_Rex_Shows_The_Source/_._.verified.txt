@@ -1,0 +1,11 @@
+﻿{
+  Output:
+Waiting for the host…
+{Clear}
+Select an item in the menu.
+{Clear}
+Shown above in Rex's file viewer.
+{Clear}
+Shown above in Rex's file browser.
+
+}

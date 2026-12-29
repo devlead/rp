@@ -10,6 +10,7 @@ namespace Devlead.Rex.Presenter.Ipc;
 [JsonDerivedType(typeof(Restored), "restored")]
 [JsonDerivedType(typeof(Preview), "preview")]
 [JsonDerivedType(typeof(Follow), "follow")]
+[JsonDerivedType(typeof(Unavailable), "unavailable")]
 public closed record InfoMessage(int[] Path)
 {
     public sealed record Running(int[] Path) : InfoMessage(Path);
@@ -35,4 +36,10 @@ public closed record InfoMessage(int[] Path)
         string? Source,
         string? Focus,
         [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? Line = null) : InfoMessage(Path);
+
+    /// <summary>
+    /// Rex couldn't show the item's source in its viewer or file browser, for <paramref name="Reason"/>, so the info
+    /// pane shows it itself, or says why it can't. Only the info pane gets it.
+    /// </summary>
+    public sealed record Unavailable(int[] Path, string Reason) : InfoMessage(Path);
 }

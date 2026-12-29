@@ -1,0 +1,189 @@
+﻿{
+  Views: [
+    0: View - picture.png (file viewer, its own view),
+    1: View - data.csv (file viewer, table view),
+    2: View - docs (file browser),
+    3: View - more (file browser),
+    4: ,
+    0: View - picture.png (file viewer, its own view)
+  ],
+  Info: [
+    {"type":"preview","path":[0]},
+    {"type":"preview","path":[1]},
+    {"type":"preview","path":[2]},
+    {"type":"preview","path":[3]},
+    {"type":"running","path":[4]},
+    {"type":"done","exitCode":0,"durationMs":1500,"path":[4]},
+    {"type":"preview","path":[0]}
+  ],
+  Calls: [
+    {
+      Method: session.set_block_label,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000001","label":"Output - Picture"}
+    },
+    {
+      Method: session.set_block_label,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000002","label":"Info - picture.png"}
+    },
+    {
+      Method: session.set_block_label,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000005","label":"Details - Picture"}
+    },
+    {
+      Method: block_creator.list,
+      Payload: {}
+    },
+    {
+      Method: session.new_block,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","flavor":"com.superlogical.viewer.file","label":"View - picture.png","options":{"path":"{Directory}/picture.png"}}
+    },
+    {
+      Method: session.move_block,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000006","anchor_block_id":"block:00000000-0000-0000-0000-000000000002","direction":"vertical","side":"before","ratio":0.85}
+    },
+    {
+      Method: session.disown_block,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_ids":["block:00000000-0000-0000-0000-000000000006"]}
+    },
+    {
+      Method: session.set_block_label,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000001","label":"Output - Table"}
+    },
+    {
+      Method: session.set_block_label,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000002","label":"Info - data.csv"}
+    },
+    {
+      Method: session.set_block_label,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000005","label":"Details - Table"}
+    },
+    {
+      Method: block.close,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000006"}
+    },
+    {
+      Method: session.new_block,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","flavor":"com.superlogical.viewer.file","label":"View - data.csv","options":{"path":"{Directory}/data.csv"}}
+    },
+    {
+      Method: session.move_block,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000007","anchor_block_id":"block:00000000-0000-0000-0000-000000000002","direction":"vertical","side":"before","ratio":0.85}
+    },
+    {
+      Method: session.disown_block,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_ids":["block:00000000-0000-0000-0000-000000000007"]}
+    },
+    {
+      Method: block.method,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000007","method":"show_view","args":{"view":"table"}}
+    },
+    {
+      Method: session.set_block_label,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000001","label":"Output - Docs"}
+    },
+    {
+      Method: session.set_block_label,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000002","label":"Info - docs"}
+    },
+    {
+      Method: session.set_block_label,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000005","label":"Details - Docs"}
+    },
+    {
+      Method: block.close,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000007"}
+    },
+    {
+      Method: session.new_block,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","flavor":"com.superlogical.fs.browser","label":"View - docs","options":{"working_dir":"{Directory}/docs"}}
+    },
+    {
+      Method: session.move_block,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000008","anchor_block_id":"block:00000000-0000-0000-0000-000000000002","direction":"vertical","side":"before","ratio":0.85}
+    },
+    {
+      Method: session.disown_block,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_ids":["block:00000000-0000-0000-0000-000000000008"]}
+    },
+    {
+      Method: session.set_block_label,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000001","label":"Output - More docs"}
+    },
+    {
+      Method: session.set_block_label,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000002","label":"Info - more"}
+    },
+    {
+      Method: session.set_block_label,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000005","label":"Details - More docs"}
+    },
+    {
+      Method: block.method,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000008","method":"go_to","args":{"path":"{Directory}/more"}}
+    },
+    {
+      Method: session.set_block_label,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000008","label":"View - more"}
+    },
+    {
+      Method: session.set_block_label,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000001","label":"Output - Code"}
+    },
+    {
+      Method: session.set_block_label,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000002","label":"Info - hello.cs"}
+    },
+    {
+      Method: session.set_block_label,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000005","label":"Details - Code"}
+    },
+    {
+      Method: block.close,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000008"}
+    },
+    {
+      Method: session.set_block_label,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000001","label":"Output - Picture"}
+    },
+    {
+      Method: session.set_block_label,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000002","label":"Info - picture.png"}
+    },
+    {
+      Method: session.set_block_label,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000005","label":"Details - Picture"}
+    },
+    {
+      Method: session.new_block,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","flavor":"com.superlogical.viewer.file","label":"View - picture.png","options":{"path":"{Directory}/picture.png"}}
+    },
+    {
+      Method: session.move_block,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000009","anchor_block_id":"block:00000000-0000-0000-0000-000000000002","direction":"vertical","side":"before","ratio":0.85}
+    },
+    {
+      Method: session.disown_block,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_ids":["block:00000000-0000-0000-0000-000000000009"]}
+    },
+    {
+      Method: block.close,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000009"}
+    },
+    {
+      Method: block.close,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000002"}
+    },
+    {
+      Method: block.close,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000003"}
+    },
+    {
+      Method: block.close,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000004"}
+    },
+    {
+      Method: block.close,
+      Payload: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000005"}
+    }
+  ]
+}
