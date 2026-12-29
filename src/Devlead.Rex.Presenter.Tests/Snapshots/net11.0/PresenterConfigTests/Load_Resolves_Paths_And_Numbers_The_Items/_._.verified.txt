@@ -17,6 +17,7 @@
       ],
       HasCommand: true,
       IsPreview: false,
+      CanPreview: true,
       CommandLine: dotnet run hello.cs
     },
     {
@@ -29,6 +30,7 @@
       ],
       HasCommand: false,
       IsPreview: true,
+      CanPreview: true,
       CommandLine: ""
     },
     {
@@ -52,6 +54,7 @@
           ],
           HasCommand: true,
           IsPreview: false,
+          CanPreview: false,
           CommandLine: echo nested "with space"
         }
       ],
@@ -60,6 +63,7 @@
       ],
       HasCommand: false,
       IsPreview: false,
+      CanPreview: false,
       CommandLine: ""
     }
   ],

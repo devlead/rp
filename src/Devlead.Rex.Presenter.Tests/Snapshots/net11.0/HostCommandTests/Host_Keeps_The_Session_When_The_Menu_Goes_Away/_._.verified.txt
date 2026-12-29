@@ -73,7 +73,8 @@ Select an item in the menu on the right.
       BlockId: block:00000000-0000-0000-0000-000000000001,
       WindowId: window:00000000-0000-0000-0000-000000000001,
       Label: Output,
-      Owned: false
+      Owned: false,
+      Flavor: com.superlogical.terminal.shell
     },
     {
       BlockId: block:00000000-0000-0000-0000-000000000002,
@@ -86,7 +87,8 @@ Select an item in the menu on the right.
         Guid_1
       ],
       WorkingDirectory: {Directory},
-      Owned: false
+      Owned: false,
+      Flavor: com.superlogical.terminal.shell
     },
     {
       BlockId: block:00000000-0000-0000-0000-000000000003,
@@ -99,7 +101,8 @@ Select an item in the menu on the right.
         Guid_1
       ],
       WorkingDirectory: {Directory},
-      Owned: false
+      Owned: false,
+      Flavor: com.superlogical.terminal.shell
     },
     {
       BlockId: block:00000000-0000-0000-0000-000000000004,
@@ -112,7 +115,8 @@ Select an item in the menu on the right.
         Guid_1
       ],
       WorkingDirectory: {Directory},
-      Owned: false
+      Owned: false,
+      Flavor: com.superlogical.terminal.shell
     },
     {
       BlockId: block:00000000-0000-0000-0000-000000000005,
@@ -125,7 +129,8 @@ Select an item in the menu on the right.
         Guid_1
       ],
       WorkingDirectory: {Directory},
-      Owned: false
+      Owned: false,
+      Flavor: com.superlogical.terminal.shell
     }
   ],
   SavedSessions: 1

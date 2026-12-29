@@ -104,6 +104,11 @@ public sealed class PresenterConfig
                 errors.Add($"{name}: needs a command, items, or a source to preview.");
             }
 
+            if (SourceDisplayRules.Apply(item) is { } viewError)
+            {
+                errors.Add($"{name}: {viewError}");
+            }
+
             Initialize(item.Items, item.Path, errors);
         }
     }

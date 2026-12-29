@@ -24,7 +24,13 @@ public sealed partial class HostSession
                 Interlocked.CompareExchange(ref view, current with { Source = null }, current);
                 await panes.SendAsync(PaneRole.Info, new InfoMessage.Follow(item.Path, null, null), cancellationToken);
                 await LabelInfoAsync(item.Source, cancellationToken);
+                await ShowContentAsync(item, panes, cancellationToken);
                 return PreviewReply.Success;
+
+            // The item's own source is in Rex's viewer or file browser, so there's no line in it for rp to show.
+            case PreviewRequest.Show { Source: null or "" } when current.Source is null
+                && item is { Display: not SourceDisplay.Preview, CanPreview: false }:
+                return PreviewReply.Failure($"{item.Title}'s source is shown by Rex, not rp. Send a source to show.");
 
             case PreviewRequest.Show { Source: var requested, Focus: var focus, Line: var line }:
                 var source = requested is { Length: > 0 } ? Path.GetFullPath(requested, Config.BaseDirectory) : null;
@@ -38,6 +44,8 @@ public sealed partial class HostSession
                     return PreviewReply.Failure($"Source not found: {file}");
                 }
 
+                // rp shows the followed code itself, so the info pane gets its column back.
+                await CloseContentAsync(cancellationToken);
                 await panes.SendAsync(PaneRole.Info, new InfoMessage.Follow(item?.Path ?? [], source, focus, line), cancellationToken);
                 if (source is not null)
                 {

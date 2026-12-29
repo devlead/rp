@@ -1,0 +1,7 @@
+﻿{
+  Restored: {"type":"restored","path":[0]},
+  StaleClosed: {"session_id":"session:00000000-0000-0000-0000-000000000001","block_id":"block:00000000-0000-0000-0000-000000000004"},
+  Views: [
+    View - picture.png (file viewer, its own view)
+  ]
+}

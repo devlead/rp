@@ -17,6 +17,20 @@ public class ValidateCommandTests
     }
 
     [Test]
+    public async Task Validate_Shows_Where_Rex_Shows_Sources()
+    {
+        // Given
+        using var tester = new CommandAppTester();
+        tester.Fakes.Directory.WriteViewTour();
+
+        // When
+        var result = await tester.RunAsync("validate", "--config", tester.Fakes.Directory.ConfigPath);
+
+        // Then
+        await Verify(result);
+    }
+
+    [Test]
     public async Task Validate_Reports_Errors_With_Exit_Code_1()
     {
         // Given

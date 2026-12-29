@@ -32,11 +32,21 @@ public sealed class ValidateCommand(IAnsiConsole console) : Command<ValidateSett
             var detail = item switch
             {
                 { HasCommand: true } => $" [grey]{Markup.Escape(item.CommandLine)}[/]",
-                { IsPreview: true } => $" [grey]preview {Markup.Escape(Path.GetRelativePath(baseDirectory, item.Source!))}[/]",
+                { IsPreview: true, Display: SourceDisplay.Preview } => $" [grey]preview {Markup.Escape(Path.GetRelativePath(baseDirectory, item.Source!))}[/]",
+                { IsPreview: true } => $" [grey]{Markup.Escape(Path.GetRelativePath(baseDirectory, item.Source!))}[/]",
                 _ => string.Empty
             };
 
-            var node = addNode($"{Markup.Escape(item.Title)}{detail}");
+            // Where Rex, not rp, shows the source.
+            var display = item switch
+            {
+                { Display: SourceDisplay.Browser } => " [blue]in Rex's file browser[/]",
+                { Display: SourceDisplay.Viewer, ViewerView: { } view } => $" [blue]in Rex's file viewer, {Markup.Escape(view)} view[/]",
+                { Display: SourceDisplay.Viewer } => " [blue]in Rex's file viewer[/]",
+                _ => string.Empty
+            };
+
+            var node = addNode($"{Markup.Escape(item.Title)}{detail}{display}");
             Add(node.AddNode, item.Items, baseDirectory);
         }
     }

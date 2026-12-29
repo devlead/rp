@@ -1,0 +1,8 @@
+﻿{
+  Type: InvalidOperationException,
+  Message:
+Invalid config {Directory}/bad-views.yaml:
+  Unknown view: view must be one of source, text, hex, table, json, image, archive, folder, info, not spreadsheet.
+  Folder as source: a folder can't be shown as source; leave view out for the file browser, or use folder.
+  View without a source: view needs a source.
+}

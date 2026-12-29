@@ -1,9 +1,9 @@
 # A tour of rp, and of Devlead.Rex.Client, the library rp is built on. Run rp in a Rex terminal in this folder.
 # The rp and Devlead.Rex.Client steps run C# file-based apps with only the .NET SDK, and clean up after themselves:
 # panes and tabs they open are closed again, and files only go to temp folders.
-# Each item: title, description, source (shown in the Info pane), focus (where the preview starts), command + args
-# (run without a shell), optional workingDirectory and env, and optional nested items. Relative paths resolve
-# against this file's folder.
+# Each item: title, description, source (shown in the Info pane, or by Rex's file viewer or browser), optional view,
+# focus (where the preview starts), command + args (run without a shell), optional workingDirectory and env, and
+# optional nested items. Relative paths resolve against this file's folder.
 title: rp tour
 items:
   - title: rp
@@ -78,6 +78,27 @@ items:
           - title: Second nested step
             description: Previews can nest too.
             source: tour/rp/exit.cs
+
+      - title: Files Rex shows
+        description: >-
+          rp previews code itself. Pictures, tables, archives and folders go to Rex's file viewer or file browser,
+          above the Info pane, which needs Rex 1.1.0-preview.2 or later; view picks one of the viewer's views.
+        source: rp.yaml
+        focus: "- title: Files Rex shows"
+        items:
+          - title: A picture
+            description: An image opens in Rex's file viewer.
+            source: icon/rp.png
+          - title: A table
+            description: A CSV or TSV file opens in the file viewer, as a table.
+            source: tour/rp/steps.csv
+          - title: A folder
+            description: A folder opens in Rex's file browser, which moves to the next folder you select.
+            source: tour
+          - title: Pick the view
+            description: view chooses how the file viewer shows a file, here hex; view source keeps it in rp's preview.
+            source: tour/rp/hello.cs
+            view: hex
 
       - title: Follow the code
         description: >-

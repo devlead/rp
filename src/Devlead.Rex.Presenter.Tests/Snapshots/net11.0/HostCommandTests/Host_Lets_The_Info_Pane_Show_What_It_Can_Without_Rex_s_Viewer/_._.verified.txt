@@ -1,0 +1,8 @@
+﻿{
+  Info: [
+    {"type":"preview","path":[0]},
+    {"type":"unavailable","reason":"Showing this needs Rex\u0027s file viewer, which this Rex doesn\u0027t have.","path":[0]},
+    {"type":"preview","path":[2]},
+    {"type":"unavailable","reason":"Showing this needs Rex\u0027s file browser, which this Rex doesn\u0027t have.","path":[2]}
+  ]
+}

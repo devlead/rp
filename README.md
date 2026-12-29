@@ -49,6 +49,8 @@ rp opens these panes around the pane it runs in, which shows each step's output:
 | Info    | The step's source, highlighted, from its `focus` line.   |
 | Command | The command line being run.                              |
 
+A step whose source is a picture, a table, an archive or a folder gets one more pane above Info: Rex's own file viewer or file browser. See [Files Rex shows](#files-rex-shows).
+
 `rp --rex-cli` talks to Rex through the `rex` CLI instead of its API.
 
 A running command can move the Info pane, as a build does for each task; see [Follow the running code](#follow-the-running-code).
@@ -80,6 +82,11 @@ items:
     description: A preview only, nothing runs.
     source: global.json
 
+  - title: Results
+    description: Shown by Rex's file viewer, as a table.
+    source: results.csv
+    view: table                    # optional, see Files Rex shows
+
   - title: More
     description: Runs its command, if any, then shows the sub-items with a Back item.
     items:
@@ -90,6 +97,20 @@ items:
 
 - Every item needs a `title`, plus a `command`, sub-`items` or a `source` to preview.
 - Relative paths resolve against the config file's folder, and commands run from there unless `workingDirectory` says otherwise.
+
+### Files Rex shows
+
+rp previews code and other text itself. Other sources go to a pane of Rex's own above the Info pane, and the Info pane says so:
+
+| Source | Shown in |
+|--------|----------|
+| A folder | Rex's file browser. The next folder step moves the same browser there. |
+| A picture (`.png`, `.jpg`, `.jpeg`, `.gif`, `.webp`, `.bmp`), a table (`.csv`, `.tsv`), an archive (`.zip`, `.tar`, `.gz`, `.tgz`), or another binary file | Rex's file viewer. |
+| Anything else | rp's preview, as before. |
+
+`view` picks one of the file viewer's views for a file or folder: `text`, `hex`, `table`, `json`, `image`, `archive`, `folder` or `info`. `view: source` keeps a file in rp's preview. `rp validate` shows where each step's source goes.
+
+The file viewer needs Rex 1.1.0-preview.2 or later, and its views 1.1.0-preview.4. With an older Rex, rp previews what it can, such as a CSV file, and the Info pane says why it can't show the rest.
 
 ## Follow the running code
 
