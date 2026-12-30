@@ -14,7 +14,7 @@ public sealed class PresenterFakes : IDisposable
         Console.Profile.Height = 24;
     }
 
-    public TestConsole Console { get; } = new();
+    public SynchronizedTestConsole Console { get; } = new();
 
     public FakeRexServer Rex { get; private set; } = new();
 
@@ -33,7 +33,7 @@ public sealed class PresenterFakes : IDisposable
     public TestDirectory Directory { get; } = new();
 
     /// <summary>What the app reported with OSC 7501.</summary>
-    public StringWriter StatusReports { get; } = new();
+    public SynchronizedStringWriter StatusReports { get; } = new();
 
     public ResumeStore ResumeStore => field ??= new ResumeStore(Directory.ResumePath, Time);
 
